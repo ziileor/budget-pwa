@@ -1,0 +1,43 @@
+{
+  "recordCount": 5,
+  "jsonIdentical": true,
+  "csvSemanticIdentical": true,
+  "badImportPreservedCount": 5,
+  "semantic": [
+    {
+      "type": "expense",
+      "amount": 120,
+      "category": "餐飲",
+      "date": "2026-12-08",
+      "note": "早餐，咖啡"
+    },
+    {
+      "type": "expense",
+      "amount": 15,
+      "category": "<b>駭</b>",
+      "date": "2026-12-08",
+      "note": "標記"
+    },
+    {
+      "type": "expense",
+      "amount": 40,
+      "category": "交通",
+      "date": "2026-12-06",
+      "note": "第一行\n第二行"
+    },
+    {
+      "type": "expense",
+      "amount": 80,
+      "category": "實驗材料",
+      "date": "2026-12-07",
+      "note": "他說\"好\""
+    },
+    {
+      "type": "income",
+      "amount": 5000,
+      "category": "零用錢",
+      "date": "2026-12-08",
+      "note": "<img src=x onerror=alert(1)>"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "app": "lingyong-ji",
+  "version": 1,
+  "exportedAt": "2026-12-08T07:40:21.385Z",
+  "categories": [
+    {
+      "id": "exp-food",
+      "type": "expense",
+      "name": "餐飲",
+      "builtIn": true,
+      "sort": 1,
+      "color": "#C4553A"
+    },
+    {
+      "id": "exp-transit",
+      "type": "expense",
+      "name": "交通",
+      "builtIn": true,
+      "sort": 2,
+      "color": "#2F6F62"
+    },
+    {
+      "id": "exp-school",
+      "type": "expense",
+      "name": "學用品",
+      "builtIn": true,
+      "sort": 3,
+      "color": "#3D5A80"
+    },
+    {
+      "id": "exp-project",
+      "type": "expense",
+      "name": "專題／競賽",
+      "builtIn": true,
+      "sort": 4,
+      "color": "#A33B5A"
+    },
+    {
+      "id": "exp-fun",
+      "type": "expense",
+      "name": "娛樂",
+      "builtIn": true,
+      "sort": 5,
+      "color": "#8A6508"
+    },
+    {
+      "id": "exp-other",
+      "type": "expense",
+      "name": "其他",
+      "builtIn": true,
+      "sort": 6,
+      "color": "#6B645C"
+    },
+    {
+      "id": "c-b6d7c848-b8b7-4512-b079-5e33c467aff0",
+      "type": "expense",
+      "name": "實驗材料",
+      "builtIn": false,
+      "sort": 7,
+      "color": "#3D5A80"
+    },
+    {
+      "id": "c-937500fd-2145-45ae-8e8b-60d4e4375092",
+      "type": "expense",
+      "name": "<b>駭</b>",
+      "builtIn": false,
+      "sort": 8,
+      "color": "#8A6508"
+    },
+    {
+      "id": "inc-allowance",
+      "type": "income",
+      "name": "零用錢",
+      "builtIn": true,
+      "sort": 1,
+      "color": "#0F6E56"
+    },
+    {
+      "id": "inc-scholarship",
+      "type": "income",
+      "name": "獎學金",
+      "builtIn": true,
+      "sort": 2,
+      "color": "#1D4E89"
+    },
+    {
+      "id": "inc-work",
+      "type": "income",
+      "name": "打工",
+      "builtIn": true,
+      "sort": 3,
+      "color": "#B45309"
+    },
+    {
+      "id": "inc-other",
+      "type": "income",
+      "name": "其他",
+      "builtIn": true,
+      "sort": 4,
+      "color": "#57534E"
+    }
+  ],
+  "records": [
+    {
+      "id": "10967da7-26ce-474d-b86c-b5546b3834d1",
+      "type": "expense",
+      "amount": 40,
+      "categoryId": "exp-transit",
+      "date": "2026-12-06",
+      "note": "第一行\n第二行",
+      "createdAt": 1796715620959,
+      "updatedAt": 1796715620959
+    },
+    {
+      "id": "46f483f2-ba85-4db3-b52a-96a2b13f73e3",
+      "type": "expense",
+      "amount": 80,
+      "categoryId": "c-b6d7c848-b8b7-4512-b079-5e33c467aff0",
+      "date": "2026-12-07",
+      "note": "他說\"好\"",
+      "createdAt": 1796715620700,
+      "updatedAt": 1796715620700
+    },
+    {
+      "id": "06d5ebb3-2731-4acc-a6a7-78b853d6f868",
+      "type": "expense",
+      "amount": 120,
+      "categoryId": "exp-food",
+      "date": "2026-12-08",
+      "note": "早餐，咖啡",
+      "createdAt": 1796715620572,
+      "updatedAt": 1796715620572
+    },
+    {
+      "id": "cb272c6f-3ad1-49d4-bfd2-696479d821eb",
+      "type": "income",
+      "amount": 5000,
+      "categoryId": "inc-allowance",
+      "date": "2026-12-08",
+      "note": "<img src=x onerror=alert(1)>",
+      "createdAt": 1796715620831,
+      "updatedAt": 1796715620831
+    },
+    {
+      "id": "9864b54c-9ffe-4859-886d-35baa3e9a159",
+      "type": "expense",
+      "amount": 15,
+      "categoryId": "c-937500fd-2145-45ae-8e8b-60d4e4375092",
+      "date": "2026-12-08",
+      "note": "標記",
+      "createdAt": 1796715621088,
+      "updatedAt": 1796715621088
+    }
+  ],
+  "budgets": {
+    "2026-12": 5000
+  }
+}

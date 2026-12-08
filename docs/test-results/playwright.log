@@ -1,0 +1,247 @@
+
+> lingyong-ji@1.0.0 test
+> node tests/backup-unit.mjs && playwright test
+
+PASS JSON 往返通過驗證
+PASS JSON 紀錄筆數
+PASS JSON 保留引號與換行
+PASS JSON 保留原始備註文字
+PASS JSON 金額
+PASS JSON 預算
+PASS JSON 自訂分類
+PASS JSON 預設分類
+PASS 含 __proto__ 的 JSON 仍可驗證
+PASS 匯入不會污染 Object.prototype
+PASS 壞掉的 JSON 被拒絕
+PASS 拒絕其他 App 的檔案
+PASS 拒絕不存在的日期
+PASS CSV 含 UTF-8 BOM
+PASS CSV 往返通過驗證
+PASS CSV 紀錄內容相同
+PASS CSV 不含預算
+PASS CSV 會建立缺少的分類
+PASS CSV 解析引號、逗號與換行
+PASS 壞掉的列會標出列號
+PASS 有錯誤時不會回傳部分資料
+PASS 無法辨識的 CSV 被拒絕
+PASS 千分位金額
+PASS 全形數字
+PASS 拒絕小數
+PASS 拒絕 0 元
+PASS 新台幣格式
+PASS 負數使用減號
+PASS 未達 80%
+PASS 剛好 80%
+PASS 80% 顯示
+PASS 剛好 100%
+PASS 超出預算
+PASS 未設預算
+PASS 百分比加總 100
+PASS 12 月天數
+PASS 閏年二月
+PASS 平年二月
+PASS index.html 沒有外部網址
+PASS sw.js 沒有外部網址
+PASS sw.js 不寫入 innerHTML
+PASS manifest.json 沒有外部網址
+PASS js/app.js 沒有外部網址
+PASS app.js 不寫入 innerHTML
+PASS js/backup.js 沒有外部網址
+PASS backup.js 不寫入 innerHTML
+PASS js/charts.js 沒有外部網址
+PASS charts.js 不寫入 innerHTML
+PASS js/db.js 沒有外部網址
+PASS db.js 不寫入 innerHTML
+PASS js/defaults.js 沒有外部網址
+PASS defaults.js 不寫入 innerHTML
+PASS js/format.js 沒有外部網址
+PASS format.js 不寫入 innerHTML
+PASS js/stats.js 沒有外部網址
+PASS stats.js 不寫入 innerHTML
+PASS css/app.css 沒有外部網址
+
+單元測試 57 通過、0 失敗
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET / HTTP/1.1" 200 -
+
+Running 7 tests using 1 worker
+
+(node:6368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/charts.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/db.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/defaults.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/stats.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/format.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /sw.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/db.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/defaults.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/format.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/stats.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/charts.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /icons/favicon-32.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /icons/icon-180.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /icons/icon-192.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /icons/icon-512.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /icons/icon-maskable-512.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /icons/icon-180.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /icons/icon-192.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /icons/icon-512.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /icons/icon-maskable-512.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:09] "GET /sw.js HTTP/1.1" 200 -
+  ✓  1 tests/pwa.spec.js:157:1 › 安裝資訊、圖示尺寸與安全區域 (365ms)
+  ✓  2 tests/pwa.spec.js:225:1 › 子路徑也能開啟並註冊 service worker (484ms)
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/charts.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/db.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/format.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/stats.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/defaults.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /sw.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/defaults.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/format.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/stats.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/db.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /icons/favicon-32.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /js/charts.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /icons/icon-180.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /icons/icon-maskable-512.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /icons/icon-512.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:10] "GET /icons/icon-192.png HTTP/1.1" 200 -
+  ✓  3 tests/pwa.spec.js:255:1 › 新增支出最多三下，小數金額會被拒絕 (614ms)
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/db.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/format.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/charts.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/stats.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/defaults.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /sw.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/db.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/defaults.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/format.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/stats.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /js/charts.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /icons/favicon-32.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /icons/icon-180.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /icons/icon-192.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /icons/icon-512.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:11] "GET /icons/icon-maskable-512.png HTTP/1.1" 200 -
+  ✓  4 tests/pwa.spec.js:272:1 › 編輯、刪除，以及 80% 和超出預算的警示 (3.5s)
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/charts.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/db.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/stats.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/format.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/defaults.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /sw.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/db.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/format.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/defaults.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/stats.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /js/charts.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /icons/favicon-32.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /icons/icon-180.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /icons/icon-192.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /icons/icon-512.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:14] "GET /icons/icon-maskable-512.png HTTP/1.1" 200 -
+  ✓  5 tests/pwa.spec.js:304:1 › 首頁、新增與月報表截圖 (5.3s)
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:19] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:19] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:19] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:19] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/db.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/charts.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/format.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/defaults.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/stats.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /sw.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/format.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/db.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/defaults.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/stats.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /js/charts.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /icons/favicon-32.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /icons/icon-192.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /icons/icon-180.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /icons/icon-512.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:20] "GET /icons/icon-maskable-512.png HTTP/1.1" 200 -
+  ✓  6 tests/pwa.spec.js:380:1 › JSON 與 CSV 備份往返，壞檔不會清掉資料 (2.0s)
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:21] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:21] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:21] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:21] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:21] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:21] "GET /js/charts.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:21] "GET /js/db.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:21] "GET /js/format.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:21] "GET /js/stats.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /js/defaults.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /sw.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /css/app.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /manifest.json HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /js/db.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /js/defaults.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /js/format.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /js/stats.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /js/charts.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /icons/favicon-32.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /icons/icon-180.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /icons/icon-192.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /icons/icon-512.png HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [08/Dec/2026 07:40:22] "GET /icons/icon-maskable-512.png HTTP/1.1" 200 -
+  ✓  7 tests/pwa.spec.js:483:1 › 離線仍可開啟、新增，而且舊快取會被清掉 (887ms)
+
+  7 passed (13.9s)

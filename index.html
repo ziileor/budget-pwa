@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="離線優先的個人收支記帳。資料只留在這支手機。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="零用記">
+  <meta name="referrer" content="no-referrer">
+  <title>零用記</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" sizes="180x180">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到內容</a>
+  <div id="app" class="app">
+    <p id="offline-banner" class="offline" role="status" hidden>目前沒有網路，仍可記帳。資料存在這支手機。</p>
+    <header class="topbar">
+      <button type="button" class="slot" id="back-btn" disabled>返回</button>
+      <h1 id="title">零用記</h1>
+      <button type="submit" class="slot" id="save-btn" form="record-form" disabled>儲存</button>
+    </header>
+    <main id="main" tabindex="-1">
+      <p id="boot-error" class="alert" role="alert" hidden></p>
+
+      <section id="view-home">
+        <p id="home-month" class="month-label"></p>
+        <section class="summary" aria-labelledby="balance-label">
+          <p class="kicker" id="balance-label">本月結餘</p>
+          <p id="home-balance" class="summary-value">NT$0</p>
+          <div class="split">
+            <div><span>收入</span><strong id="home-income">NT$0</strong></div>
+            <div><span>支出</span><strong id="home-expense">NT$0</strong></div>
+          </div>
+        </section>
+        <div id="home-budget"></div>
+        <button type="button" id="backup-hint" class="hint">
+          <strong>資料只存在這支手機</strong>
+          <span>刪除 App 或清除 Safari 網站資料，紀錄就會消失。請到「更多」定期匯出備份。</span>
+        </button>
+        <h2 class="section-title">最近紀錄</h2>
+        <div id="home-empty" class="empty" hidden>
+          <strong>還沒有紀錄</strong>
+          <span>點右下角按鈕，記第一筆。</span>
+        </div>
+        <div id="home-list"></div>
+      </section>
+
+      <section id="view-form" hidden>
+        <form id="record-form" novalidate autocomplete="off">
+          <fieldset class="segment">
+            <legend class="sr-only">類型</legend>
+            <label><input type="radio" name="type" value="expense" checked>支出</label>
+            <label><input type="radio" name="type" value="income">收入</label>
+          </fieldset>
+          <div class="field">
+            <label class="field-label" for="amount">金額（新台幣元，整數）</label>
+            <div class="amount-box">
+              <span class="currency">NT$</span>
+              <input id="amount" class="amount-input" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" placeholder="0" maxlength="10" aria-describedby="amount-preview">
+            </div>
+            <p id="amount-preview" class="amount-preview">NT$0</p>
+          </div>
+          <div class="field">
+            <div class="field-label" id="category-label">分類</div>
+            <div id="category-chips" class="chips" role="radiogroup" aria-labelledby="category-label"></div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="date">日期</label>
+            <input id="date" type="date" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="note">備註</label>
+            <textarea id="note" maxlength="200" rows="3" placeholder="選填，例如午餐便當"></textarea>
+            <p id="note-count" class="note-count">0/200</p>
+          </div>
+          <p id="form-error" class="alert" role="alert" hidden></p>
+          <div class="field">
+            <button type="button" id="form-delete" class="text-btn danger" hidden>刪除這筆紀錄</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="view-report" hidden>
+        <div class="month-switch">
+          <button type="button" class="icon-btn" id="report-prev" aria-label="上個月">‹</button>
+          <p id="report-label" aria-live="polite"></p>
+          <button type="button" class="icon-btn" id="report-next" aria-label="下個月">›</button>
+        </div>
+        <div class="stats">
+          <div><span>收入</span><strong id="report-income">NT$0</strong></div>
+          <div><span>支出</span><strong id="report-expense">NT$0</strong></div>
+          <div><span>結餘</span><strong id="report-balance">NT$0</strong></div>
+        </div>
+        <p id="report-empty" class="empty" hidden>
+          <strong>這個月還沒有支出</strong>
+          <span>有支出之後，這裡會顯示分類比例和每日趨勢。</span>
+        </p>
+        <div id="report-charts">
+          <div class="chart-block">
+            <h2>支出分類</h2>
+            <div class="chart-row">
+              <div id="report-donut-wrap" class="donut-wrap">
+                <div id="report-donut"></div>
+                <div class="donut-center" aria-hidden="true">
+                  <span>支出</span>
+                  <strong id="report-donut-total"></strong>
+                </div>
+              </div>
+              <ul id="report-legend" class="legend"></ul>
+            </div>
+          </div>
+          <div class="chart-block">
+            <h2>每日支出</h2>
+            <p id="report-peak" class="fine"></p>
+            <p id="report-daily-summary" class="sr-only"></p>
+            <div id="report-bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-budget" hidden>
+        <div class="month-switch">
+          <button type="button" class="icon-btn" id="budget-prev" aria-label="上個月">‹</button>
+          <p id="budget-label" aria-live="polite"></p>
+          <button type="button" class="icon-btn" id="budget-next" aria-label="下個月">›</button>
+        </div>
+        <div class="card">
+          <label class="field-label" for="budget-input">本月支出預算</label>
+          <input id="budget-input" class="budget-input" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" placeholder="例如 8000" maxlength="10">
+          <p class="fine">以新台幣元計，只算支出，不含收入。</p>
+          <div class="stack stack-gap">
+            <button type="button" id="budget-save" class="primary">儲存預算</button>
+            <button type="button" id="budget-clear" class="secondary">清除預算</button>
+          </div>
+          <p id="budget-error" class="alert" role="alert" hidden></p>
+        </div>
+        <div id="budget-status"></div>
+      </section>
+
+      <section id="view-settings" hidden>
+        <div class="warning-card">
+          <h2>資料只存在這支手機</h2>
+          <p>零用記沒有雲端備份。刪除主畫面上的 App，或在 Safari 清除網站資料，紀錄就會消失，而且找不回來。請定期匯出 JSON，存到「檔案」App、iCloud 雲碟或電腦。</p>
+        </div>
+        <p id="standalone-tip" class="tip" hidden></p>
+        <div class="card">
+          <h2>備份</h2>
+          <div class="stack">
+            <button type="button" id="export-json" class="primary">匯出 JSON</button>
+            <button type="button" id="export-csv" class="secondary">匯出 CSV</button>
+            <button type="button" id="import-btn" class="secondary">匯入備份</button>
+            <input id="import-file" class="file-input" type="file" accept="application/json,text/csv,.json,.csv,text/plain" aria-label="選擇備份檔案">
+          </div>
+          <p class="fine">JSON 含紀錄、分類與預算。CSV 是紀錄表，方便用試算表打開。匯入前會先檢查內容，確認後才取代現有資料。</p>
+          <p id="settings-error" class="alert" role="alert" hidden></p>
+        </div>
+        <div class="card">
+          <h2>支出分類</h2>
+          <ul id="expense-categories" class="cat-list"></ul>
+          <div class="add-row">
+            <input id="new-expense-cat" class="text-input" type="text" maxlength="20" placeholder="新的支出分類" enterkeyhint="done" aria-label="新的支出分類">
+            <button type="button" id="add-expense-cat" class="secondary" aria-label="新增支出分類">新增</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>收入分類</h2>
+          <ul id="income-categories" class="cat-list"></ul>
+          <div class="add-row">
+            <input id="new-income-cat" class="text-input" type="text" maxlength="20" placeholder="新的收入分類" enterkeyhint="done" aria-label="新的收入分類">
+            <button type="button" id="add-income-cat" class="secondary" aria-label="新增收入分類">新增</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>這支手機</h2>
+          <dl class="meta-list">
+            <div class="meta-row"><dt>離線快取</dt><dd id="sw-status">檢查中</dd></div>
+            <div class="meta-row"><dt>持久儲存</dt><dd id="persist-status">檢查中</dd></div>
+          </dl>
+        </div>
+        <div class="card">
+          <h2>清除</h2>
+          <p class="fine">會刪掉紀錄、自訂分類和預算，只留下預設分類。</p>
+          <div class="stack stack-gap">
+            <button type="button" id="clear-data" class="danger-btn">清除所有資料</button>
+          </div>
+        </div>
+        <p class="footer-note">零用記 · 資料不會離開這支手機</p>
+      </section>
+    </main>
+    <nav class="tabbar" id="tabbar" aria-label="主要">
+      <button type="button" data-nav="home" aria-current="page">首頁</button>
+      <button type="button" data-nav="report">報表</button>
+      <button type="button" data-nav="budget">預算</button>
+      <button type="button" data-nav="settings">更多</button>
+    </nav>
+    <button type="button" id="fab" class="fab" aria-label="新增紀錄">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+        <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <h2 id="modal-title"></h2>
+      <p id="modal-body"></p>
+      <div class="modal-actions">
+        <button type="button" class="secondary" id="modal-cancel">取消</button>
+        <button type="button" class="danger-btn" id="modal-ok">確定</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>
+    <p class="alert">零用記需要 JavaScript，才能把資料存在這支手機。</p>
+  </noscript>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+lighthouse exit 0
+categories: (none)
+viewport: 1 Has a `<meta name="viewport">` tag with `width` or `initial-scale`
+
+Lighthouse 12 已移除 PWA 分類，下面是同等的本機安裝性檢查。
+PASS manifest 可解析，name 為零用記
+PASS start_url 與 scope 為相對路徑 ./
+PASS display 為 standalone
+PASS lang 為 zh-Hant
+PASS 圖示 192x192 any
+PASS 圖示 512x512 any
+PASS 圖示 512x512 maskable
+PASS apple-touch-icon 180×180 PNG
+PASS viewport-fit=cover
+PASS apple-mobile-web-app-capable
+PASS apple-mobile-web-app-status-bar-style
+PASS manifest 連結為相對路徑
+PASS service worker 快取有版本號
+PASS service worker 會清掉舊快取
+PASS service worker 預先快取 app shell

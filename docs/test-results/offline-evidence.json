@@ -1,0 +1,95 @@
+{
+  "browser": "webkit",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 3
+  },
+  "afterInstall": {
+    "controller": true,
+    "state": "activated",
+    "scriptURL": "http://127.0.0.1:4173/sw.js",
+    "onLine": true,
+    "caches": {
+      "lingyong-ji-v1": [
+        "http://127.0.0.1:4173/",
+        "http://127.0.0.1:4173/css/app.css",
+        "http://127.0.0.1:4173/icons/favicon-32.png",
+        "http://127.0.0.1:4173/icons/icon-180.png",
+        "http://127.0.0.1:4173/icons/icon-192.png",
+        "http://127.0.0.1:4173/icons/icon-512.png",
+        "http://127.0.0.1:4173/icons/icon-maskable-512.png",
+        "http://127.0.0.1:4173/index.html",
+        "http://127.0.0.1:4173/js/app.js",
+        "http://127.0.0.1:4173/js/backup.js",
+        "http://127.0.0.1:4173/js/charts.js",
+        "http://127.0.0.1:4173/js/db.js",
+        "http://127.0.0.1:4173/js/defaults.js",
+        "http://127.0.0.1:4173/js/format.js",
+        "http://127.0.0.1:4173/js/stats.js",
+        "http://127.0.0.1:4173/manifest.json"
+      ]
+    }
+  },
+  "afterPurge": {
+    "controller": true,
+    "state": "activated",
+    "scriptURL": "http://127.0.0.1:4173/sw.js",
+    "onLine": true,
+    "caches": {
+      "lingyong-ji-v1": [
+        "http://127.0.0.1:4173/",
+        "http://127.0.0.1:4173/css/app.css",
+        "http://127.0.0.1:4173/icons/favicon-32.png",
+        "http://127.0.0.1:4173/icons/icon-180.png",
+        "http://127.0.0.1:4173/icons/icon-192.png",
+        "http://127.0.0.1:4173/icons/icon-512.png",
+        "http://127.0.0.1:4173/icons/icon-maskable-512.png",
+        "http://127.0.0.1:4173/index.html",
+        "http://127.0.0.1:4173/js/app.js",
+        "http://127.0.0.1:4173/js/backup.js",
+        "http://127.0.0.1:4173/js/charts.js",
+        "http://127.0.0.1:4173/js/db.js",
+        "http://127.0.0.1:4173/js/defaults.js",
+        "http://127.0.0.1:4173/js/format.js",
+        "http://127.0.0.1:4173/js/stats.js",
+        "http://127.0.0.1:4173/manifest.json"
+      ]
+    }
+  },
+  "afterOfflineReload": {
+    "controller": true,
+    "state": "activated",
+    "scriptURL": "http://127.0.0.1:4173/sw.js",
+    "onLine": false,
+    "caches": {
+      "lingyong-ji-v1": [
+        "http://127.0.0.1:4173/",
+        "http://127.0.0.1:4173/css/app.css",
+        "http://127.0.0.1:4173/icons/favicon-32.png",
+        "http://127.0.0.1:4173/icons/icon-180.png",
+        "http://127.0.0.1:4173/icons/icon-192.png",
+        "http://127.0.0.1:4173/icons/icon-512.png",
+        "http://127.0.0.1:4173/icons/icon-maskable-512.png",
+        "http://127.0.0.1:4173/index.html",
+        "http://127.0.0.1:4173/js/app.js",
+        "http://127.0.0.1:4173/js/backup.js",
+        "http://127.0.0.1:4173/js/charts.js",
+        "http://127.0.0.1:4173/js/db.js",
+        "http://127.0.0.1:4173/js/defaults.js",
+        "http://127.0.0.1:4173/js/format.js",
+        "http://127.0.0.1:4173/js/stats.js",
+        "http://127.0.0.1:4173/manifest.json"
+      ]
+    }
+  },
+  "offlineScreenshot": {
+    "width": 1170,
+    "height": 2532
+  },
+  "persistedNotes": [
+    "線上記帳",
+    "離線測試"
+  ],
+  "offlineAddPersisted": true
+}

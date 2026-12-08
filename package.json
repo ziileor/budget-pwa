@@ -1,0 +1,18 @@
+{
+  "name": "lingyong-ji",
+  "private": true,
+  "version": "1.0.0",
+  "description": "離線優先的個人收支記帳 PWA",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "icons": "python3 tools/generate-icons.py",
+    "test:unit": "node tests/backup-unit.mjs",
+    "test:e2e": "playwright test",
+    "test": "node tests/backup-unit.mjs && playwright test",
+    "lighthouse": "node tests/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

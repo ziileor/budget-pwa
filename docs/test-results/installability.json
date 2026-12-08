@@ -1,0 +1,65 @@
+{
+  "lighthouseVersion": "see lighthouse.json",
+  "checks": [
+    {
+      "name": "manifest 可解析，name 為零用記",
+      "pass": true
+    },
+    {
+      "name": "start_url 與 scope 為相對路徑 ./",
+      "pass": true
+    },
+    {
+      "name": "display 為 standalone",
+      "pass": true
+    },
+    {
+      "name": "lang 為 zh-Hant",
+      "pass": true
+    },
+    {
+      "name": "圖示 192x192 any",
+      "pass": true
+    },
+    {
+      "name": "圖示 512x512 any",
+      "pass": true
+    },
+    {
+      "name": "圖示 512x512 maskable",
+      "pass": true
+    },
+    {
+      "name": "apple-touch-icon 180×180 PNG",
+      "pass": true
+    },
+    {
+      "name": "viewport-fit=cover",
+      "pass": true
+    },
+    {
+      "name": "apple-mobile-web-app-capable",
+      "pass": true
+    },
+    {
+      "name": "apple-mobile-web-app-status-bar-style",
+      "pass": true
+    },
+    {
+      "name": "manifest 連結為相對路徑",
+      "pass": true
+    },
+    {
+      "name": "service worker 快取有版本號",
+      "pass": true
+    },
+    {
+      "name": "service worker 會清掉舊快取",
+      "pass": true
+    },
+    {
+      "name": "service worker 預先快取 app shell",
+      "pass": true
+    }
+  ]
+}
