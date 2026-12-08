@@ -146,12 +146,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 405,
+                  "duration": 369,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:10:42.361Z",
+                  "startTime": "2026-12-08T09:37:40.892Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -180,12 +180,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 544,
+                  "duration": 465,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:10:42.836Z",
+                  "startTime": "2026-12-08T09:37:41.347Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -214,12 +214,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 581,
+                  "duration": 549,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:10:43.386Z",
+                  "startTime": "2026-12-08T09:37:41.819Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -248,12 +248,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3340,
+                  "duration": 3338,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:10:43.974Z",
+                  "startTime": "2026-12-08T09:37:42.373Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -282,12 +282,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5336,
+                  "duration": 5321,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:10:47.320Z",
+                  "startTime": "2026-12-08T09:37:45.716Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -316,12 +316,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2047,
+                  "duration": 2025,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:10:52.662Z",
+                  "startTime": "2026-12-08T09:37:51.044Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -350,12 +350,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 870,
+                  "duration": 927,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:10:54.716Z",
+                  "startTime": "2026-12-08T09:37:53.075Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -384,12 +384,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1365,
+                  "duration": 1501,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:10:55.593Z",
+                  "startTime": "2026-12-08T09:37:54.009Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -399,7 +399,7 @@
           ],
           "id": "b0f8a11f6b134d8d9346-ef2707ca86ece3a25b66",
           "file": "pwa.spec.js",
-          "line": 556,
+          "line": 557,
           "column": 1
         },
         {
@@ -418,12 +418,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3675,
+                  "duration": 3716,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:10:56.963Z",
+                  "startTime": "2026-12-08T09:37:55.515Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -433,7 +433,75 @@
           ],
           "id": "b0f8a11f6b134d8d9346-f3c1a29c728bda76b33c",
           "file": "pwa.spec.js",
-          "line": 593,
+          "line": 594,
+          "column": 1
+        },
+        {
+          "title": "儲存後按上一頁，新增頁金額是空的且不會重複入帳",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 498,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:37:59.238Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b0f8a11f6b134d8d9346-e13b95d784073f8991c4",
+          "file": "pwa.spec.js",
+          "line": 633,
+          "column": 1
+        },
+        {
+          "title": "直接開啟新增頁或捷徑不會帶出上一筆金額",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 474,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:37:59.740Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b0f8a11f6b134d8d9346-d1866d09c1602a158de5",
+          "file": "pwa.spec.js",
+          "line": 654,
           "column": 1
         },
         {
@@ -452,12 +520,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 595,
+                  "duration": 663,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:11:00.643Z",
+                  "startTime": "2026-12-08T09:38:00.220Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -467,7 +535,7 @@
           ],
           "id": "b0f8a11f6b134d8d9346-6bdf0bfdfe935c34f0b9",
           "file": "pwa.spec.js",
-          "line": 622,
+          "line": 675,
           "column": 1
         },
         {
@@ -486,12 +554,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 822,
+                  "duration": 779,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:11:01.244Z",
+                  "startTime": "2026-12-08T09:38:00.887Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -501,7 +569,7 @@
           ],
           "id": "b0f8a11f6b134d8d9346-83a5b8360c0361e39200",
           "file": "pwa.spec.js",
-          "line": 639,
+          "line": 692,
           "column": 1
         },
         {
@@ -520,12 +588,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 777,
+                  "duration": 756,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:11:02.070Z",
+                  "startTime": "2026-12-08T09:38:01.671Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -535,7 +603,7 @@
           ],
           "id": "b0f8a11f6b134d8d9346-1f2270510748169c3639",
           "file": "pwa.spec.js",
-          "line": 670,
+          "line": 723,
           "column": 1
         },
         {
@@ -554,12 +622,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 665,
+                  "duration": 708,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:11:02.851Z",
+                  "startTime": "2026-12-08T09:38:02.431Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -569,7 +637,7 @@
           ],
           "id": "b0f8a11f6b134d8d9346-2ffb488cb56bbe0567d5",
           "file": "pwa.spec.js",
-          "line": 724,
+          "line": 777,
           "column": 1
         },
         {
@@ -588,12 +656,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 679,
+                  "duration": 677,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T09:11:03.521Z",
+                  "startTime": "2026-12-08T09:38:03.145Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -603,7 +671,7 @@
           ],
           "id": "b0f8a11f6b134d8d9346-3f0938e60cea3b4f7790",
           "file": "pwa.spec.js",
-          "line": 758,
+          "line": 811,
           "column": 1
         }
       ]
@@ -611,9 +679,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-08T09:10:41.721Z",
-    "duration": 22598.141,
-    "expected": 14,
+    "startTime": "2026-12-08T09:37:40.286Z",
+    "duration": 23670.074,
+    "expected": 16,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

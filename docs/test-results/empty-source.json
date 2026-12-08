@@ -1,7 +1,7 @@
 {
   "app": "lingyong-ji",
   "version": 1,
-  "exportedAt": "2026-12-08T09:11:02.720Z",
+  "exportedAt": "2026-12-08T09:38:02.293Z",
   "categories": [
     {
       "id": "exp-food",
@@ -86,14 +86,14 @@
   ],
   "records": [
     {
-      "id": "067adc1f-e3e2-4862-a431-8021b78dca51",
+      "id": "e272a101-a89c-4268-b743-19dc4896bddf",
       "type": "expense",
       "amount": 60,
       "categoryId": "exp-transit",
       "date": "2026-12-08",
       "note": "要留下來",
-      "createdAt": 1796721062561,
-      "updatedAt": 1796721062561
+      "createdAt": 1796722682145,
+      "updatedAt": 1796722682145
     }
   ],
   "budgets": {}

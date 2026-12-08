@@ -11,7 +11,7 @@
     "scriptURL": "http://127.0.0.1:4173/sw.js",
     "onLine": true,
     "caches": {
-      "lingyong-ji-v3": [
+      "lingyong-ji-v4": [
         "http://127.0.0.1:4173/",
         "http://127.0.0.1:4173/css/app.css",
         "http://127.0.0.1:4173/icons/favicon-32.png",
@@ -37,7 +37,7 @@
     "scriptURL": "http://127.0.0.1:4173/sw.js",
     "onLine": true,
     "caches": {
-      "lingyong-ji-v3": [
+      "lingyong-ji-v4": [
         "http://127.0.0.1:4173/",
         "http://127.0.0.1:4173/css/app.css",
         "http://127.0.0.1:4173/icons/favicon-32.png",
@@ -63,7 +63,7 @@
     "scriptURL": "http://127.0.0.1:4173/sw.js",
     "onLine": false,
     "caches": {
-      "lingyong-ji-v3": [
+      "lingyong-ji-v4": [
         "http://127.0.0.1:4173/",
         "http://127.0.0.1:4173/css/app.css",
         "http://127.0.0.1:4173/icons/favicon-32.png",
