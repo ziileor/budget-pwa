@@ -271,11 +271,40 @@ function renderChips(selectedId) {
   }
 }
 
-let newDraft = { amountEdited: false, amount: '' };
+// 草稿只屬於一次「進入新增頁」。點＋後、IndexedDB 讀完前打的金額要留下；
+// 上一頁、網址、捷徑、重新整理或另一次進入都會換新世代並清空。
+const pageSession = Math.random().toString(36).slice(2);
+let entryToken = 0;
+let pendingEntry = false;
+let newDraft = { token: 0, amountEdited: false, amount: '' };
+
+function blankDraft() {
+  return { token: 0, amountEdited: false, amount: '' };
+}
+
+function startNewEntry() {
+  entryToken += 1;
+  state.editing = null;
+  newDraft = { token: entryToken, amountEdited: false, amount: '' };
+  $('amount').value = '';
+  updateAmountPreview();
+}
+
+function discardNewDraft() {
+  pendingEntry = false;
+  entryToken += 1;
+  newDraft = blankDraft();
+  $('amount').value = '';
+  updateAmountPreview();
+}
+
+function keepCurrentEntryAmount() {
+  return newDraft.token === entryToken && newDraft.amountEdited;
+}
 
 function focusNewAmount() {
-  state.editing = null;
-  newDraft = { amountEdited: false, amount: '' };
+  startNewEntry();
+  pendingEntry = true;
   for (const name of ['home', 'form', 'report', 'budget', 'settings']) {
     $(`view-${name}`).hidden = name !== 'form';
   }
@@ -321,15 +350,13 @@ function renderForm(id) {
   }
   const amount = $('amount');
   if (record) {
-    newDraft = { amountEdited: false, amount: '' };
+    newDraft = blankDraft();
     amount.value = String(record.amount);
-  } else if (newDraft.amountEdited || (document.activeElement === amount && amount.value !== '')) {
-    if (!newDraft.amountEdited) {
-      newDraft.amountEdited = true;
-      newDraft.amount = amount.value;
-    } else if (amount.value !== newDraft.amount) {
-      amount.value = newDraft.amount;
-    }
+  } else if (keepCurrentEntryAmount()) {
+    if (amount.value !== newDraft.amount) amount.value = newDraft.amount;
+  } else if (newDraft.token === entryToken && document.activeElement === amount && amount.value !== '') {
+    newDraft.amountEdited = true;
+    newDraft.amount = amount.value;
   } else {
     amount.value = '';
   }
@@ -341,6 +368,7 @@ function renderForm(id) {
   renderChips(selected);
   const form = $('record-form');
   form.dataset.formEpoch = String(Number(form.dataset.formEpoch || 0) + 1);
+  if (!record) form.dataset.entryToken = `${pageSession}-${entryToken}`;
   return true;
 }
 
@@ -509,6 +537,10 @@ async function reload() {
 async function renderRoute() {
   const seq = ++renderSeq;
   const route = parseRoute();
+  if (route.view === 'form' && !route.id) {
+    if (pendingEntry) pendingEntry = false;
+    else startNewEntry();
+  } else discardNewDraft();
   try {
     await reload();
   } catch (error) {
@@ -581,6 +613,7 @@ async function onSave(event) {
   $('save-btn').disabled = true;
   try {
     await saveRecord(record);
+    discardNewDraft();
     toast(state.editing ? '已更新' : '已儲存');
     go('#/home');
   } catch {
@@ -601,6 +634,7 @@ async function onDelete() {
   if (!ok) return;
   try {
     await deleteRecord(state.editing.id);
+    discardNewDraft();
     toast('已刪除');
     go('#/home');
   } catch {
@@ -800,12 +834,15 @@ function bind() {
     focusNewAmount();
     go('#/new');
   });
-  $('back-btn').addEventListener('click', () => go('#/home'));
+  $('back-btn').addEventListener('click', () => {
+    discardNewDraft();
+    go('#/home');
+  });
   $('backup-hint').addEventListener('click', () => go('#/settings'));
   $('record-form').addEventListener('submit', onSave);
   $('form-delete').addEventListener('click', onDelete);
   $('amount').addEventListener('input', () => {
-    if (!state.editing) {
+    if (!state.editing && newDraft.token === entryToken) {
       newDraft.amountEdited = true;
       newDraft.amount = $('amount').value;
     }
@@ -866,6 +903,11 @@ function bind() {
   });
   window.addEventListener('hashchange', () => {
     renderRoute();
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    const route = parseRoute();
+    if (route.view === 'form' && !route.id) startNewEntry();
   });
   window.addEventListener('online', updateOffline);
   window.addEventListener('offline', updateOffline);

@@ -203,7 +203,7 @@ test('安裝資訊、圖示尺寸與安全區域', async ({ page }) => {
     expect(css, token).toContain(token);
   }
   const worker = await (await page.request.get('/sw.js')).text();
-  expect(worker).toContain("const CACHE = 'lingyong-ji-v3'");
+  expect(worker).toContain("const CACHE = 'lingyong-ji-v4'");
   expect(worker).toContain('caches.delete');
   expect(await page.evaluate(() => window.devicePixelRatio)).toBe(3);
 
@@ -517,10 +517,11 @@ test('離線仍可開啟、新增，而且舊快取會被清掉', async ({ page 
   });
   evidence.afterPurge = await cacheReport(page);
   expect(Object.keys(evidence.afterPurge.caches)).not.toContain('lingyong-ji-v0');
-  expect(Object.keys(evidence.afterPurge.caches)).toContain('lingyong-ji-v3');
+  expect(Object.keys(evidence.afterPurge.caches)).toContain('lingyong-ji-v4');
   expect(Object.keys(evidence.afterPurge.caches)).not.toContain('lingyong-ji-v1');
   expect(Object.keys(evidence.afterPurge.caches)).not.toContain('lingyong-ji-v2');
-  const urls = evidence.afterPurge.caches['lingyong-ji-v3'];
+  expect(Object.keys(evidence.afterPurge.caches)).not.toContain('lingyong-ji-v3');
+  const urls = evidence.afterPurge.caches['lingyong-ji-v4'];
   for (const asset of ['index.html', 'css/app.css', 'js/app.js', 'js/db.js', 'js/backup.js', 'js/charts.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png']) {
     expect(urls.some((url) => url.includes(asset)), asset).toBe(true);
   }
@@ -617,6 +618,58 @@ test('點加號後立刻輸入，金額不會被清掉', async ({ page }) => {
     await page.getByRole('button', { name: '返回', exact: true }).click();
     await page.waitForFunction(() => document.body.dataset.view === 'home');
   }
+});
+
+async function waitForNewEntry(page, previousToken) {
+  await page.waitForFunction((start) => {
+    const form = document.getElementById('record-form');
+    if (!form || location.hash !== '#/new' || document.body.dataset.view !== 'form') return false;
+    if (document.documentElement.dataset.appReady !== 'true') return false;
+    const token = form.dataset.entryToken || '';
+    return token !== '' && token !== start;
+  }, previousToken || '');
+}
+
+test('儲存後按上一頁，新增頁金額是空的且不會重複入帳', async ({ page }) => {
+  await openApp(page);
+  await page.getByRole('button', { name: '新增紀錄', exact: true }).click();
+  await page.locator('#amount').fill('555');
+  await page.getByRole('button', { name: '儲存', exact: true }).click();
+  await page.waitForFunction(() => document.body.dataset.view === 'home');
+  const before = await dumpLedger(page);
+  expect(before.records.map((record) => record.amount)).toEqual([555]);
+
+  const token = await page.locator('#record-form').getAttribute('data-entry-token');
+  await page.goBack();
+  await waitForNewEntry(page, token);
+  await expect(page.locator('#amount')).toHaveValue('');
+  await page.getByRole('button', { name: '儲存', exact: true }).click();
+  await expect(page.locator('#form-error')).toHaveText('請輸入金額');
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'form');
+  const after = await dumpLedger(page);
+  expect(after.records).toHaveLength(before.records.length);
+  expect(after.records.map((record) => record.amount)).toEqual([555]);
+});
+
+test('直接開啟新增頁或捷徑不會帶出上一筆金額', async ({ page }) => {
+  await openApp(page);
+  await page.getByRole('button', { name: '新增紀錄', exact: true }).click();
+  await page.locator('#amount').fill('555');
+  await page.getByRole('button', { name: '儲存', exact: true }).click();
+  await page.waitForFunction(() => document.body.dataset.view === 'home');
+
+  const current = new URL(page.url());
+  const token = await page.locator('#record-form').getAttribute('data-entry-token');
+  await page.goto(`${current.origin}${current.pathname}#/new`);
+  await waitForNewEntry(page, token);
+  await expect(page.locator('#amount')).toHaveValue('');
+
+  await page.goto(`${current.origin}${current.pathname}#/home`);
+  await page.waitForFunction(() => document.documentElement.dataset.appReady === 'true' && document.body.dataset.view === 'home');
+  const homeToken = await page.locator('#record-form').getAttribute('data-entry-token');
+  await page.goto(new URL('./#/new', `${current.origin}${current.pathname}`).href);
+  await waitForNewEntry(page, homeToken);
+  await expect(page.locator('#amount')).toHaveValue('');
 });
 
 test('Big5 CSV 會轉成 UTF-8 並提示', async ({ page }) => {
