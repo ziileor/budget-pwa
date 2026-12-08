@@ -271,8 +271,11 @@ function renderChips(selectedId) {
   }
 }
 
+let newDraft = { amountEdited: false, amount: '' };
+
 function focusNewAmount() {
   state.editing = null;
+  newDraft = { amountEdited: false, amount: '' };
   for (const name of ['home', 'form', 'report', 'budget', 'settings']) {
     $(`view-${name}`).hidden = name !== 'form';
   }
@@ -283,7 +286,7 @@ function focusNewAmount() {
   $('back-btn').disabled = false;
   $('title').textContent = '新增紀錄';
   const amount = $('amount');
-  if (!amount.value) amount.value = '';
+  amount.value = '';
   amount.focus();
 }
 
@@ -316,13 +319,28 @@ function renderForm(id) {
   for (const input of document.querySelectorAll('input[name="type"]')) {
     input.checked = input.value === type;
   }
-  $('amount').value = record ? String(record.amount) : '';
+  const amount = $('amount');
+  if (record) {
+    newDraft = { amountEdited: false, amount: '' };
+    amount.value = String(record.amount);
+  } else if (newDraft.amountEdited || (document.activeElement === amount && amount.value !== '')) {
+    if (!newDraft.amountEdited) {
+      newDraft.amountEdited = true;
+      newDraft.amount = amount.value;
+    } else if (amount.value !== newDraft.amount) {
+      amount.value = newDraft.amount;
+    }
+  } else {
+    amount.value = '';
+  }
   $('date').value = record ? record.date : todayISO();
   $('note').value = record ? record.note : '';
   updateAmountPreview();
   updateNoteCount();
   const selected = record ? record.categoryId : (categoriesOf(type)[0] && categoriesOf(type)[0].id);
   renderChips(selected);
+  const form = $('record-form');
+  form.dataset.formEpoch = String(Number(form.dataset.formEpoch || 0) + 1);
   return true;
 }
 
@@ -786,7 +804,13 @@ function bind() {
   $('backup-hint').addEventListener('click', () => go('#/settings'));
   $('record-form').addEventListener('submit', onSave);
   $('form-delete').addEventListener('click', onDelete);
-  $('amount').addEventListener('input', updateAmountPreview);
+  $('amount').addEventListener('input', () => {
+    if (!state.editing) {
+      newDraft.amountEdited = true;
+      newDraft.amount = $('amount').value;
+    }
+    updateAmountPreview();
+  });
   $('note').addEventListener('input', updateNoteCount);
   for (const input of document.querySelectorAll('input[name="type"]')) {
     input.addEventListener('change', () => {

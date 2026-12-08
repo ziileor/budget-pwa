@@ -203,7 +203,7 @@ test('安裝資訊、圖示尺寸與安全區域', async ({ page }) => {
     expect(css, token).toContain(token);
   }
   const worker = await (await page.request.get('/sw.js')).text();
-  expect(worker).toContain("const CACHE = 'lingyong-ji-v2'");
+  expect(worker).toContain("const CACHE = 'lingyong-ji-v3'");
   expect(worker).toContain('caches.delete');
   expect(await page.evaluate(() => window.devicePixelRatio)).toBe(3);
 
@@ -483,11 +483,11 @@ test('JSON 與 CSV 備份往返，壞檔不會清掉資料', async ({ page }) =>
   }, null, 2));
 });
 
-test('離線仍可開啟、新增，而且舊快取會被清掉', async ({ page }) => {
+test('離線仍可開啟、新增，而且舊快取會被清掉', async ({ page }, testInfo) => {
   mkdirSync(shots, { recursive: true });
   mkdirSync(results, { recursive: true });
   const evidence = {
-    browser: process.env.PW_BROWSER || 'webkit',
+    browser: testInfo.project.name,
     viewport: { width: 390, height: 844, deviceScaleFactor: 3 },
   };
   const save = () => writeFileSync(path.join(results, 'offline-evidence.json'), `${JSON.stringify(evidence, null, 2)}\n`);
@@ -517,9 +517,10 @@ test('離線仍可開啟、新增，而且舊快取會被清掉', async ({ page 
   });
   evidence.afterPurge = await cacheReport(page);
   expect(Object.keys(evidence.afterPurge.caches)).not.toContain('lingyong-ji-v0');
-  expect(Object.keys(evidence.afterPurge.caches)).toContain('lingyong-ji-v2');
+  expect(Object.keys(evidence.afterPurge.caches)).toContain('lingyong-ji-v3');
   expect(Object.keys(evidence.afterPurge.caches)).not.toContain('lingyong-ji-v1');
-  const urls = evidence.afterPurge.caches['lingyong-ji-v2'];
+  expect(Object.keys(evidence.afterPurge.caches)).not.toContain('lingyong-ji-v2');
+  const urls = evidence.afterPurge.caches['lingyong-ji-v3'];
   for (const asset of ['index.html', 'css/app.css', 'js/app.js', 'js/db.js', 'js/backup.js', 'js/charts.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png']) {
     expect(urls.some((url) => url.includes(asset)), asset).toBe(true);
   }
@@ -577,6 +578,7 @@ test('CSV 公式注入匯出有前綴，匯入後與原本相同', async ({ page
   }
   expect(csv).not.toMatch(/(^|,)(=1\+1|\+cmd\|calc|@SUM\(A1\)|-50元)(,|\r|\n)/);
   expect(csv).toMatch(/,15,|,30,|,40,|,5000,/);
+  expect(csv).toContain('零用記,2');
 
   const before = canonSemantic(await dumpLedger(page));
   await page.getByRole('button', { name: '清除所有資料', exact: true }).click();
@@ -586,6 +588,35 @@ test('CSV 公式注入匯出有前綴，匯入後與原本相同', async ({ page
   await page.getByRole('button', { name: '取代現有資料', exact: true }).click();
   await expect(page.locator('#toast')).toContainText('已匯入 5 筆紀錄');
   expect(canonSemantic(await dumpLedger(page))).toEqual(before);
+});
+
+test('點加號後立刻輸入，金額不會被清掉', async ({ page }) => {
+  await openApp(page);
+  const form = page.locator('#record-form');
+  const waitForFormRender = (epoch) => page.waitForFunction((start) => {
+    const next = Number(document.getElementById('record-form').dataset.formEpoch || 0);
+    return next > Number(start || 0);
+  }, epoch);
+
+  for (let index = 0; index < 20; index += 1) {
+    const typed = `12${index % 10}`;
+    const epoch = await form.getAttribute('data-form-epoch');
+    await page.getByRole('button', { name: '新增紀錄', exact: true }).click();
+    await page.locator('#amount').fill(typed);
+    await waitForFormRender(epoch);
+    await expect(page.locator('#amount')).toHaveValue(typed);
+    await page.getByRole('button', { name: '返回', exact: true }).click();
+    await page.waitForFunction(() => document.body.dataset.view === 'home');
+
+    const typedKeys = '456';
+    const epochAfter = await form.getAttribute('data-form-epoch');
+    await page.getByRole('button', { name: '新增紀錄', exact: true }).click();
+    await page.keyboard.type(typedKeys);
+    await waitForFormRender(epochAfter);
+    await expect(page.locator('#amount')).toHaveValue(typedKeys);
+    await page.getByRole('button', { name: '返回', exact: true }).click();
+    await page.waitForFunction(() => document.body.dataset.view === 'home');
+  }
 });
 
 test('Big5 CSV 會轉成 UTF-8 並提示', async ({ page }) => {

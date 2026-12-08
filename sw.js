@@ -1,5 +1,5 @@
 /* 零用記 service worker。更新靜態檔時請把 CACHE 版本號加一。 */
-const CACHE = 'lingyong-ji-v2';
+const CACHE = 'lingyong-ji-v3';
 
 const ASSETS = [
   './',

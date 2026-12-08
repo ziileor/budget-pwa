@@ -3,7 +3,8 @@
     "argv": [
       "/exec-daemon/node",
       "/agent/repos/tmp-97cd5549e9c391d3/node_modules/.bin/playwright",
-      "test"
+      "test",
+      "--project=chromium"
     ],
     "configFile": "/agent/repos/tmp-97cd5549e9c391d3/playwright.config.js",
     "rootDir": "/agent/repos/tmp-97cd5549e9c391d3/tests",
@@ -28,8 +29,24 @@
         "metadata": {
           "actualWorkers": 1
         },
-        "id": "",
-        "name": "",
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/agent/repos/tmp-97cd5549e9c391d3/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.js"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/agent/repos/tmp-97cd5549e9c391d3/playwright-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
         "testDir": "/agent/repos/tmp-97cd5549e9c391d3/tests",
         "testIgnore": [],
         "testMatch": [
@@ -48,7 +65,7 @@
         "metadata": {
           "actualWorkers": 1
         },
-        "name": "",
+        "name": "chromium",
         "testDir": "/agent/repos/tmp-97cd5549e9c391d3/tests",
         "snapshotDir": "/agent/repos/tmp-97cd5549e9c391d3/tests",
         "testIgnore": [],
@@ -69,11 +86,11 @@
           "serviceWorkers": "allow",
           "colorScheme": "light",
           "reducedMotion": "reduce",
-          "browserName": "webkit"
+          "browserName": "chromium"
         },
         "dependencies": [],
         "ignoreSnapshots": false,
-        "__projectId": ""
+        "__projectId": "chromium"
       }
     ],
     "quiet": false,
@@ -85,7 +102,7 @@
       [
         "json",
         {
-          "outputFile": "docs/test-results/playwright-report.json"
+          "outputFile": "docs/test-results/playwright-chromium.json"
         }
       ]
     ],
@@ -122,19 +139,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 366,
+                  "duration": 205,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:16.441Z",
+                  "startTime": "2026-12-08T09:09:27.888Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -142,7 +159,7 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-1a748e75be48c5c8c4c6",
+          "id": "b0f8a11f6b134d8d9346-ce43febb0e1fca77e7aa",
           "file": "pwa.spec.js",
           "line": 159,
           "column": 1
@@ -156,19 +173,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 491,
+                  "duration": 249,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:16.880Z",
+                  "startTime": "2026-12-08T09:09:28.159Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -176,7 +193,7 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-ab76ae4e280cce2bfdd7",
+          "id": "b0f8a11f6b134d8d9346-d7fafbf350e91054958c",
           "file": "pwa.spec.js",
           "line": 228,
           "column": 1
@@ -190,19 +207,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 541,
+                  "duration": 312,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:17.378Z",
+                  "startTime": "2026-12-08T09:09:28.414Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -210,7 +227,7 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-18fcdef74a2569d1196b",
+          "id": "b0f8a11f6b134d8d9346-5372e0dd30e76c588dbf",
           "file": "pwa.spec.js",
           "line": 258,
           "column": 1
@@ -224,19 +241,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3381,
+                  "duration": 3309,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:17.925Z",
+                  "startTime": "2026-12-08T09:09:28.732Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -244,7 +261,7 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-4c202bc36dbe9e04363c",
+          "id": "b0f8a11f6b134d8d9346-a718ba30d84472952055",
           "file": "pwa.spec.js",
           "line": 275,
           "column": 1
@@ -258,19 +275,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5378,
+                  "duration": 5690,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:21.313Z",
+                  "startTime": "2026-12-08T09:09:32.047Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -278,7 +295,7 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-f0939f2d4404a4420ebe",
+          "id": "b0f8a11f6b134d8d9346-b4f9e21d03b376e897cf",
           "file": "pwa.spec.js",
           "line": 307,
           "column": 1
@@ -292,19 +309,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2079,
+                  "duration": 1964,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:26.696Z",
+                  "startTime": "2026-12-08T09:09:37.743Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -312,7 +329,7 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-2dde94c47c0df5f5f096",
+          "id": "b0f8a11f6b134d8d9346-480accb6e7483339c6e2",
           "file": "pwa.spec.js",
           "line": 383,
           "column": 1
@@ -326,19 +343,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 909,
+                  "duration": 642,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:28.782Z",
+                  "startTime": "2026-12-08T09:09:39.712Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -346,7 +363,7 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-3f47477e968834e5f70a",
+          "id": "b0f8a11f6b134d8d9346-e432900441970a3a1dd5",
           "file": "pwa.spec.js",
           "line": 486,
           "column": 1
@@ -360,19 +377,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1399,
+                  "duration": 1341,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:29.696Z",
+                  "startTime": "2026-12-08T09:09:40.359Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -380,9 +397,43 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-9f9a1e3f02dee4aaa7aa",
+          "id": "b0f8a11f6b134d8d9346-9c08d704bee0beaa86b3",
           "file": "pwa.spec.js",
-          "line": 555,
+          "line": 556,
+          "column": 1
+        },
+        {
+          "title": "點加號後立刻輸入，金額不會被清掉",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5396,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T09:09:41.705Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b0f8a11f6b134d8d9346-420d3c92ace956cb5a2d",
+          "file": "pwa.spec.js",
+          "line": 593,
           "column": 1
         },
         {
@@ -394,19 +445,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 641,
+                  "duration": 378,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:31.100Z",
+                  "startTime": "2026-12-08T09:09:47.107Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -414,9 +465,9 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-5359e51cdec1f814d486",
+          "id": "b0f8a11f6b134d8d9346-e209a8797a77a46af45c",
           "file": "pwa.spec.js",
-          "line": 591,
+          "line": 622,
           "column": 1
         },
         {
@@ -428,19 +479,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 831,
+                  "duration": 700,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:31.746Z",
+                  "startTime": "2026-12-08T09:09:47.491Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -448,9 +499,9 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-e7392eae3da23663b72b",
+          "id": "b0f8a11f6b134d8d9346-b45006802f0bf5bcf37b",
           "file": "pwa.spec.js",
-          "line": 608,
+          "line": 639,
           "column": 1
         },
         {
@@ -462,19 +513,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 764,
+                  "duration": 458,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:32.583Z",
+                  "startTime": "2026-12-08T09:09:48.196Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -482,9 +533,9 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-42b47a00d1142c2ddaa7",
+          "id": "b0f8a11f6b134d8d9346-061763a4c5c7bf1336bf",
           "file": "pwa.spec.js",
-          "line": 639,
+          "line": 670,
           "column": 1
         },
         {
@@ -496,19 +547,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 696,
+                  "duration": 382,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:33.355Z",
+                  "startTime": "2026-12-08T09:09:48.659Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -516,9 +567,9 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-10d8167e315b6a063e28",
+          "id": "b0f8a11f6b134d8d9346-1627ac1ae42e06ff4651",
           "file": "pwa.spec.js",
-          "line": 693,
+          "line": 724,
           "column": 1
         },
         {
@@ -530,19 +581,19 @@
               "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
+              "projectId": "chromium",
+              "projectName": "chromium",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 740,
+                  "duration": 488,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T08:24:34.057Z",
+                  "startTime": "2026-12-08T09:09:49.047Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -550,9 +601,9 @@
               "status": "expected"
             }
           ],
-          "id": "b0f8a11f6b134d8d9346-86079e0c7c15897b9d64",
+          "id": "b0f8a11f6b134d8d9346-a70d904e0674e93fbde4",
           "file": "pwa.spec.js",
-          "line": 727,
+          "line": 758,
           "column": 1
         }
       ]
@@ -560,9 +611,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-08T08:24:15.832Z",
-    "duration": 19086.203,
-    "expected": 13,
+    "startTime": "2026-12-08T09:09:27.255Z",
+    "duration": 22332.091999999997,
+    "expected": 14,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

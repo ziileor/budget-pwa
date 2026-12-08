@@ -61,14 +61,14 @@ function formulaLead(text) {
   return FORMULA_LEAD.includes(String(text)[0]);
 }
 
-/** 試算表會把 = + - @、Tab、CR 開頭的欄位當公式。匯出時加一個單引號。 */
+/** 試算表會把 = + - @、Tab、CR 開頭的欄位當公式。匯出時加一個單引號；原本已是單引號再接這些字元時也再加一層，往返才不會少引號。 */
 export function guardFormula(value) {
   const text = String(value ?? '');
   if (formulaLead(text) || /^'+[=+\-@\t\r]/.test(text)) return `'${text}`;
   return text;
 }
 
-/** 匯入時拿掉匯出加上的那一個單引號，讓往返後的文字與原本相同。 */
+/** 只還原本 App 加上的一層單引號。呼叫端必須先確認檔案有標記列，外部 CSV 不可呼叫。 */
 export function restoreFormula(value) {
   const text = String(value ?? '');
   if (/^'+[=+\-@\t\r]/.test(text)) return text.slice(1);
@@ -93,9 +93,12 @@ function parseImportedNote(value) {
   return parseNote(value);
 }
 
+export const CSV_GUARD_MARKER = '零用記';
+export const CSV_GUARD_VERSION = '2';
+
 export function backupToCSV(records, categories) {
   const byId = new Map(categories.map((category) => [category.id, category]));
-  const lines = ['類型,金額,分類,日期,備註'];
+  const lines = [`${CSV_GUARD_MARKER},${CSV_GUARD_VERSION}`, '類型,金額,分類,日期,備註'];
   const sorted = [...records].sort((a, b) => (
     a.date.localeCompare(b.date) || (a.createdAt || 0) - (b.createdAt || 0) || a.id.localeCompare(b.id)
   ));
@@ -353,8 +356,13 @@ export function validateCSV(text) {
   const rows = parsed.rows.filter((row) => row.some((cell) => String(cell).trim() !== ''));
   if (!rows.length) return { ok: false, errors: ['CSV 是空的'] };
 
+  const first = rows[0].map((cell) => String(cell).trim().replace(/^\uFEFF/, ''));
+  const guarded = first[0] === CSV_GUARD_MARKER && first[1] === CSV_GUARD_VERSION;
+  const table = guarded ? rows.slice(1) : rows;
+  if (!table.length) return { ok: false, errors: ['CSV 是空的'] };
+
   const header = {};
-  rows[0].forEach((cell, index) => {
+  table[0].forEach((cell, index) => {
     const key = String(cell).trim().replace(/^\uFEFF/, '');
     const field = CSV_FIELDS[key];
     if (field && header[field] == null) header[field] = index;
@@ -365,7 +373,7 @@ export function validateCSV(text) {
     }
   }
 
-  const dataRows = rows.slice(1);
+  const dataRows = table.slice(1);
   if (!dataRows.length) {
     return { ok: false, errors: ['CSV 只有標題，沒有紀錄。為避免清掉手機上的資料，已拒絕匯入。'] };
   }
@@ -378,14 +386,16 @@ export function validateCSV(text) {
   const records = [];
   const now = Date.now();
 
+  const lineOffset = guarded ? 3 : 2;
+  const textOf = (value) => (guarded ? restoreFormula(String(value)) : String(value));
   dataRows.forEach((row, index) => {
-    const line = index + 2;
+    const line = index + lineOffset;
     const cell = (field) => (header[field] == null ? '' : row[header[field]] ?? '');
-    const type = parseType(restoreFormula(String(cell('type'))).trim());
-    const amount = parseAmountValue(restoreFormula(String(cell('amount'))).trim());
-    const name = parseCategoryName(restoreFormula(String(cell('category'))));
-    const date = parseDate(restoreFormula(String(cell('date'))).trim());
-    const note = parseImportedNote(header.note == null ? '' : restoreFormula(String(cell('note'))));
+    const type = parseType(textOf(cell('type')).trim());
+    const amount = parseAmountValue(textOf(cell('amount')).trim());
+    const name = parseCategoryName(textOf(cell('category')));
+    const date = parseDate(textOf(cell('date')).trim());
+    const note = parseImportedNote(header.note == null ? '' : textOf(cell('note')));
     const problems = [type, amount, name, date, note].filter((item) => !item.ok);
     if (problems.length) {
       problems.forEach((item) => errors.push(`第 ${line} 列：${item.error}`));

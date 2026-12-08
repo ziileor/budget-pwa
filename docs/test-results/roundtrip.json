@@ -1,7 +1,7 @@
 {
   "app": "lingyong-ji",
   "version": 1,
-  "exportedAt": "2026-12-08T08:24:28.265Z",
+  "exportedAt": "2026-12-08T09:10:54.237Z",
   "categories": [
     {
       "id": "exp-food",
@@ -52,7 +52,7 @@
       "color": "#6B645C"
     },
     {
-      "id": "c-da0a0d6d-c88e-4a9a-8427-01a8285f0c30",
+      "id": "c-7b4039c5-c273-4de6-8cce-be752491f9b1",
       "type": "expense",
       "name": "實驗材料",
       "builtIn": false,
@@ -60,7 +60,7 @@
       "color": "#3D5A80"
     },
     {
-      "id": "c-7a750f69-92b9-47b7-b5ea-936c7cec7fcd",
+      "id": "c-2e160456-251b-43a0-8581-cf70f82b5521",
       "type": "expense",
       "name": "<b>駭</b>",
       "builtIn": false,
@@ -102,54 +102,54 @@
   ],
   "records": [
     {
-      "id": "4263ec0b-46c3-4163-83b3-9225828a28a8",
+      "id": "570192ac-b7c7-4ede-bb4d-a06957e07457",
       "type": "expense",
       "amount": 40,
       "categoryId": "exp-transit",
       "date": "2026-12-06",
       "note": "第一行\n第二行",
-      "createdAt": 1796718267843,
-      "updatedAt": 1796718267843
+      "createdAt": 1796721053820,
+      "updatedAt": 1796721053820
     },
     {
-      "id": "4d0cae76-db35-49c6-82a0-7fcbd16b85ba",
+      "id": "6c0cce4f-20fc-4ef1-acbd-e648159fde3e",
       "type": "expense",
       "amount": 80,
-      "categoryId": "c-da0a0d6d-c88e-4a9a-8427-01a8285f0c30",
+      "categoryId": "c-7b4039c5-c273-4de6-8cce-be752491f9b1",
       "date": "2026-12-07",
       "note": "他說\"好\"",
-      "createdAt": 1796718267552,
-      "updatedAt": 1796718267552
+      "createdAt": 1796721053546,
+      "updatedAt": 1796721053546
     },
     {
-      "id": "91c5bde6-e1be-410e-a560-7f11ce9ec2d0",
+      "id": "f36c536b-17a9-4953-a029-e84a0638e0d1",
       "type": "expense",
       "amount": 120,
       "categoryId": "exp-food",
       "date": "2026-12-08",
       "note": "早餐，咖啡",
-      "createdAt": 1796718267409,
-      "updatedAt": 1796718267409
+      "createdAt": 1796721053380,
+      "updatedAt": 1796721053380
     },
     {
-      "id": "51b2e58f-82d4-4e63-a561-701d7a91b442",
+      "id": "446d7a3c-726b-4c31-af4a-dbaaf1a418ed",
       "type": "income",
       "amount": 5000,
       "categoryId": "inc-allowance",
       "date": "2026-12-08",
       "note": "<img src=x onerror=alert(1)>",
-      "createdAt": 1796718267699,
-      "updatedAt": 1796718267699
+      "createdAt": 1796721053692,
+      "updatedAt": 1796721053692
     },
     {
-      "id": "a5c8d42f-aaac-47dd-8211-4234fc87b1db",
+      "id": "c64f2dbf-5f35-4fe3-8239-b7a4010b2427",
       "type": "expense",
       "amount": 15,
-      "categoryId": "c-7a750f69-92b9-47b7-b5ea-936c7cec7fcd",
+      "categoryId": "c-2e160456-251b-43a0-8581-cf70f82b5521",
       "date": "2026-12-08",
       "note": "標記",
-      "createdAt": 1796718267970,
-      "updatedAt": 1796718267970
+      "createdAt": 1796721053949,
+      "updatedAt": 1796721053949
     }
   ],
   "budgets": {

@@ -162,7 +162,9 @@ const formulaRecords = [
 const formulaCsv = backupToCSV(formulaRecords, [...categories, formulaCategory]);
 const formulaParsed = parseCSV(formulaCsv);
 assert(formulaParsed.ok, '公式 CSV 可解析');
-const formulaNotes = formulaParsed.rows.slice(1).map((row) => row[4]);
+assert(formulaParsed.rows[0][0] === '零用記' && formulaParsed.rows[0][1] === '2', 'CSV 第一列是公式前綴標記');
+const formulaDataRows = formulaParsed.rows.filter((row) => row[0] === '支出' || row[0] === '收入');
+const formulaNotes = formulaDataRows.map((row) => row[4]);
 for (const note of ['=1+1', '+cmd|calc', '-50元', '@SUM(A1)', '\t=cmd', '\r=1', "'=already", '=1,2']) {
   assert(formulaNotes.includes(guardFormula(note)), `匯出欄位有公式前綴：${JSON.stringify(note)}`);
   assert(!formulaNotes.includes(note), `危險欄位沒有原樣輸出：${JSON.stringify(note)}`);
@@ -170,7 +172,7 @@ for (const note of ['=1+1', '+cmd|calc', '-50元', '@SUM(A1)', '\t=cmd', '\r=1',
 }
 assert(formulaNotes.includes('普通早餐'), '一般備註不加單引號');
 assert(formulaParsed.rows.some((row) => row[2] === "'=Cat"), '分類名稱 =Cat 有前綴');
-assert(formulaParsed.rows.every((row, index) => index === 0 || /^\d+$/.test(row[1])), '金額欄維持正整數、不加前綴');
+assert(formulaDataRows.every((row) => /^\d+$/.test(row[1])), '金額欄維持正整數、不加前綴');
 const formulaImported = validateCSV(formulaCsv);
 assert(formulaImported.ok, '公式 CSV 匯入通過驗證');
 if (formulaImported.ok) {
@@ -181,6 +183,16 @@ if (formulaImported.ok) {
   assert(cat && cat.type === 'expense', '公式分類名稱往返後相同');
   assert(formulaImported.data.records.every((record) => record.amount > 0), '往返後金額仍是正整數');
 }
+
+const external = validateCSV('類型,金額,分類,日期,備註\n支出,10,\'=Cat,2026-12-01,\'=z\n支出,11,餐飲,2026-12-02,\'abc\n');
+assert(external.ok, '沒有標記的外部 CSV 可匯入');
+if (external.ok) {
+  const notes = external.data.records.map((record) => record.note).sort();
+  assertEqual(notes, ["'=z", "'abc"].sort(), '外部備註的開頭單引號保留');
+  assert(external.data.categories.some((category) => category.name === "'=Cat"), '外部分類 \'=Cat 不被剝成 =Cat');
+}
+const markedOnlyHeader = validateCSV('零用記,2\r\n類型,金額,分類,日期,備註\r\n');
+assert(!markedOnlyHeader.ok && markedOnlyHeader.errors.some((error) => error.includes('只有標題')), '有標記但只有標題仍被拒絕');
 
 const emptyJson = JSON.parse(json);
 emptyJson.records = [];

@@ -170,7 +170,7 @@
             <button type="button" id="import-btn" class="secondary">匯入備份</button>
             <input id="import-file" class="file-input" type="file" accept="application/json,text/csv,.json,.csv,text/plain" aria-label="選擇備份檔案">
           </div>
-          <p class="fine">JSON 含紀錄、分類與預算。CSV 是紀錄表，方便用試算表打開。匯出時，若備註或分類以 =、+、-、@、Tab 或換行開頭，會先加一個單引號，避免試算表把它當成公式；匯入時會還原。Excel 的 Big5 CSV 會自動轉成 UTF-8。只有標題、或沒有任何紀錄的檔案會被拒絕，不會清掉現有資料。</p>
+          <p class="fine">JSON 含紀錄、分類與預算。CSV 是紀錄表，方便用試算表打開。匯出的第一列是「零用記,2」：有這列時，以 =、+、-、@、Tab 或 CR 開頭的欄位會加一個單引號，匯入時才把這個前綴還原。沒有這列的外部 CSV 會原樣保留，例如備註 '=z 不會變成 =z。Excel 的 Big5 CSV 會自動轉成 UTF-8。只有標題、或沒有任何紀錄的檔案會被拒絕，不會清掉現有資料。</p>
           <p id="settings-notice" class="tip" hidden></p>
           <p id="settings-error" class="alert" role="alert" hidden></p>
         </div>
