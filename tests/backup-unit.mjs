@@ -4,7 +4,10 @@ import { DEFAULT_CATEGORIES } from '../js/defaults.js';
 import {
   backupToCSV,
   backupToJSON,
+  decodeBackupBytes,
+  guardFormula,
   parseCSV,
+  restoreFormula,
   validateCSV,
   validateJSON,
 } from '../js/backup.js';
@@ -137,6 +140,71 @@ assertEqual(budgetStatus(1000, 1000).state, 'over', '剛好 100%');
 assertEqual(budgetStatus(1200, 1000), { state: 'over', percent: 120, remaining: -200 }, '超出預算');
 assertEqual(budgetStatus(10, null).state, 'none', '未設預算');
 assertEqual(sharePercents([1, 1, 1]), [34, 33, 33], '百分比加總 100');
+const formulaCategory = {
+  id: 'c-formula',
+  type: 'expense',
+  name: '=Cat',
+  builtIn: false,
+  sort: 30,
+  color: '#3D5A80',
+};
+const formulaRecords = [
+  { id: 'f1', type: 'expense', amount: 30, categoryId: 'exp-food', date: '2026-12-03', note: '=1+1', createdAt: 1, updatedAt: 1 },
+  { id: 'f2', type: 'expense', amount: 10, categoryId: 'exp-food', date: '2026-12-04', note: '+cmd|calc', createdAt: 2, updatedAt: 2 },
+  { id: 'f3', type: 'expense', amount: 40, categoryId: formulaCategory.id, date: '2026-12-05', note: '-50元', createdAt: 3, updatedAt: 3 },
+  { id: 'f4', type: 'income', amount: 5000, categoryId: 'inc-allowance', date: '2026-12-06', note: '@SUM(A1)', createdAt: 4, updatedAt: 4 },
+  { id: 'f5', type: 'expense', amount: 15, categoryId: 'exp-food', date: '2026-12-07', note: '\t=cmd', createdAt: 5, updatedAt: 5 },
+  { id: 'f6', type: 'expense', amount: 16, categoryId: 'exp-food', date: '2026-12-08', note: '\r=1', createdAt: 6, updatedAt: 6 },
+  { id: 'f7', type: 'expense', amount: 17, categoryId: 'exp-food', date: '2026-12-09', note: "'=already", createdAt: 7, updatedAt: 7 },
+  { id: 'f8', type: 'expense', amount: 18, categoryId: 'exp-food', date: '2026-12-10', note: '普通早餐', createdAt: 8, updatedAt: 8 },
+  { id: 'f9', type: 'expense', amount: 19, categoryId: 'exp-food', date: '2026-12-11', note: '=1,2', createdAt: 9, updatedAt: 9 },
+];
+const formulaCsv = backupToCSV(formulaRecords, [...categories, formulaCategory]);
+const formulaParsed = parseCSV(formulaCsv);
+assert(formulaParsed.ok, '公式 CSV 可解析');
+const formulaNotes = formulaParsed.rows.slice(1).map((row) => row[4]);
+for (const note of ['=1+1', '+cmd|calc', '-50元', '@SUM(A1)', '\t=cmd', '\r=1', "'=already", '=1,2']) {
+  assert(formulaNotes.includes(guardFormula(note)), `匯出欄位有公式前綴：${JSON.stringify(note)}`);
+  assert(!formulaNotes.includes(note), `危險欄位沒有原樣輸出：${JSON.stringify(note)}`);
+  assertEqual(restoreFormula(guardFormula(note)), note, `公式前綴可還原：${JSON.stringify(note)}`);
+}
+assert(formulaNotes.includes('普通早餐'), '一般備註不加單引號');
+assert(formulaParsed.rows.some((row) => row[2] === "'=Cat"), '分類名稱 =Cat 有前綴');
+assert(formulaParsed.rows.every((row, index) => index === 0 || /^\d+$/.test(row[1])), '金額欄維持正整數、不加前綴');
+const formulaImported = validateCSV(formulaCsv);
+assert(formulaImported.ok, '公式 CSV 匯入通過驗證');
+if (formulaImported.ok) {
+  const got = formulaImported.data.records.map((record) => record.note).sort();
+  const want = formulaRecords.map((record) => record.note).sort();
+  assertEqual(got, want, '公式欄位往返後備註相同');
+  const cat = formulaImported.data.categories.find((category) => category.name === '=Cat');
+  assert(cat && cat.type === 'expense', '公式分類名稱往返後相同');
+  assert(formulaImported.data.records.every((record) => record.amount > 0), '往返後金額仍是正整數');
+}
+
+const emptyJson = JSON.parse(json);
+emptyJson.records = [];
+const emptyJsonResult = validateJSON(JSON.stringify(emptyJson));
+assert(!emptyJsonResult.ok && emptyJsonResult.errors.some((error) => error.includes('沒有任何紀錄')), '空的 records 被拒絕');
+assert(!emptyJsonResult.data, '空 JSON 不會回傳可寫入的資料');
+const headerOnly = validateCSV('類型,金額,分類,日期,備註\r\n');
+assert(!headerOnly.ok && headerOnly.errors.some((error) => error.includes('只有標題')), '只有標題的 CSV 被拒絕');
+assert(!headerOnly.data, '只有標題的 CSV 不會回傳可寫入的資料');
+
+const big5 = readFileSync(path.resolve('tests/fixtures/big5-sample.csv'));
+const big5Decoded = decodeBackupBytes(big5, 'big5-sample.csv');
+assert(big5Decoded.ok && big5Decoded.encoding === 'big5', 'Big5 CSV 會自動轉碼');
+assert(big5Decoded.notice.includes('Big5'), 'Big5 轉碼有說明');
+const big5Imported = validateCSV(big5Decoded.text);
+assert(big5Imported.ok, 'Big5 轉成 UTF-8 後可匯入');
+if (big5Imported.ok) {
+  assertEqual(big5Imported.data.records[0].note, '早餐', 'Big5 備註還原為早餐');
+  assert(big5Imported.data.categories.some((category) => category.name === '餐飲'), 'Big5 分類還原為餐飲');
+}
+const utf8Csv = Buffer.from('\uFEFF類型,金額,分類,日期,備註\r\n支出,20,餐飲,2026-12-08,午餐\r\n', 'utf8');
+const utf8Decoded = decodeBackupBytes(utf8Csv, 'utf8.csv');
+assert(utf8Decoded.encoding === 'utf-8' && utf8Decoded.notice === '', 'UTF-8 CSV 不會被當成 Big5');
+
 assertEqual(daysInMonth('2026-12'), 31, '12 月天數');
 assertEqual(daysInMonth('2024-02'), 29, '閏年二月');
 assertEqual(daysInMonth('2026-02'), 28, '平年二月');

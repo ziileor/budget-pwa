@@ -166,7 +166,7 @@ body:has(#offline-banner:not([hidden])) .topbar {
 }
 
 main {
-  padding: 4px 16px calc(var(--tab) + 92px + env(safe-area-inset-bottom, 0px));
+  padding: 4px 16px calc(var(--tab) + 14px + 58px + 28px + env(safe-area-inset-bottom, 0px));
   padding-left: calc(16px + env(safe-area-inset-left, 0px));
   padding-right: calc(16px + env(safe-area-inset-right, 0px));
 }
@@ -532,6 +532,29 @@ body.is-form main {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+#category-chips {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.chip-heading {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25em;
+  display: grid;
+  gap: 8px;
+}
+
+.steps li {
+  line-height: 1.5;
 }
 
 .chip {

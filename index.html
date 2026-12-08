@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)">
@@ -64,7 +65,7 @@
             <label class="field-label" for="amount">金額（新台幣元，整數）</label>
             <div class="amount-box">
               <span class="currency">NT$</span>
-              <input id="amount" class="amount-input" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" placeholder="0" maxlength="10" aria-describedby="amount-preview">
+              <input id="amount" class="amount-input" type="text" inputmode="decimal" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" placeholder="0" maxlength="10" aria-describedby="amount-preview">
             </div>
             <p id="amount-preview" class="amount-preview">NT$0</p>
           </div>
@@ -151,6 +152,16 @@
           <p>零用記沒有雲端備份。刪除主畫面上的 App，或在 Safari 清除網站資料，紀錄就會消失，而且找不回來。請定期匯出 JSON，存到「檔案」App、iCloud 雲碟或電腦。</p>
         </div>
         <p id="standalone-tip" class="tip" hidden></p>
+        <div class="card" id="install-card">
+          <h2>加入主畫面（iPhone Safari）</h2>
+          <ol id="install-steps" class="steps">
+            <li>用 Safari 打開這個網站。第一次請保持網路連線，讓離線快取安裝完成。</li>
+            <li>點畫面底部的分享按鈕（方框加上向上箭頭）。</li>
+            <li>在分享表往下捲，點「加入主畫面」。</li>
+            <li>名稱保持「零用記」，點右上角「加入」。</li>
+            <li>之後從主畫面的圖示開啟。沒有網路也能記帳；請定期到「更多」匯出 JSON，存到「檔案」或 iCloud 雲碟。</li>
+          </ol>
+        </div>
         <div class="card">
           <h2>備份</h2>
           <div class="stack">
@@ -159,7 +170,8 @@
             <button type="button" id="import-btn" class="secondary">匯入備份</button>
             <input id="import-file" class="file-input" type="file" accept="application/json,text/csv,.json,.csv,text/plain" aria-label="選擇備份檔案">
           </div>
-          <p class="fine">JSON 含紀錄、分類與預算。CSV 是紀錄表，方便用試算表打開。匯入前會先檢查內容，確認後才取代現有資料。</p>
+          <p class="fine">JSON 含紀錄、分類與預算。CSV 是紀錄表，方便用試算表打開。匯出時，若備註或分類以 =、+、-、@、Tab 或換行開頭，會先加一個單引號，避免試算表把它當成公式；匯入時會還原。Excel 的 Big5 CSV 會自動轉成 UTF-8。只有標題、或沒有任何紀錄的檔案會被拒絕，不會清掉現有資料。</p>
+          <p id="settings-notice" class="tip" hidden></p>
           <p id="settings-error" class="alert" role="alert" hidden></p>
         </div>
         <div class="card">

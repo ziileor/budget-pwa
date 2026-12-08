@@ -55,10 +55,42 @@ export function backupToJSON(data) {
   return `${JSON.stringify(serializeBackup(data), null, 2)}\n`;
 }
 
-function csvEscape(value) {
+const FORMULA_LEAD = '=+-@\t\r';
+
+function formulaLead(text) {
+  return FORMULA_LEAD.includes(String(text)[0]);
+}
+
+/** 試算表會把 = + - @、Tab、CR 開頭的欄位當公式。匯出時加一個單引號。 */
+export function guardFormula(value) {
   const text = String(value ?? '');
+  if (formulaLead(text) || /^'+[=+\-@\t\r]/.test(text)) return `'${text}`;
+  return text;
+}
+
+/** 匯入時拿掉匯出加上的那一個單引號，讓往返後的文字與原本相同。 */
+export function restoreFormula(value) {
+  const text = String(value ?? '');
+  if (/^'+[=+\-@\t\r]/.test(text)) return text.slice(1);
+  return text;
+}
+
+function csvEscape(value) {
+  const text = guardFormula(value);
   if (/[",\n\r]/.test(text)) return `"${text.replace(/"/g, '""')}"`;
   return text;
+}
+
+function parseImportedNote(value) {
+  if (typeof value !== 'string') return { ok: false, error: '備註格式不正確' };
+  if (formulaLead(value)) {
+    if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(value)) {
+      return { ok: false, error: '備註含有不支援的控制字元' };
+    }
+    if ([...value].length > 200) return { ok: false, error: '備註最多 200 字' };
+    return { ok: true, value };
+  }
+  return parseNote(value);
 }
 
 export function backupToCSV(records, categories) {
@@ -70,10 +102,10 @@ export function backupToCSV(records, categories) {
   for (const record of sorted) {
     const category = byId.get(record.categoryId);
     lines.push([
-      record.type === 'income' ? '收入' : '支出',
-      String(record.amount),
+      csvEscape(record.type === 'income' ? '收入' : '支出'),
+      csvEscape(String(record.amount)),
       csvEscape(category ? category.name : ''),
-      record.date,
+      csvEscape(record.date),
       csvEscape(record.note || ''),
     ].join(','));
   }
@@ -171,6 +203,9 @@ export function validateJSON(text) {
   if (raw.version !== BACKUP_VERSION) return { ok: false, errors: ['無法讀取這個版本的備份'] };
   if (!Array.isArray(raw.categories)) return { ok: false, errors: ['備份缺少分類資料'] };
   if (!Array.isArray(raw.records)) return { ok: false, errors: ['備份缺少紀錄陣列'] };
+  if (raw.records.length === 0) {
+    return { ok: false, errors: ['備份裡沒有任何紀錄。為避免清掉手機上的資料，已拒絕匯入。'] };
+  }
 
   const errors = [];
   pushLimit(errors, raw.categories.length > MAX_CATEGORIES, `分類超過 ${MAX_CATEGORIES} 個`);
@@ -330,8 +365,12 @@ export function validateCSV(text) {
     }
   }
 
-  const errors = [];
   const dataRows = rows.slice(1);
+  if (!dataRows.length) {
+    return { ok: false, errors: ['CSV 只有標題，沒有紀錄。為避免清掉手機上的資料，已拒絕匯入。'] };
+  }
+
+  const errors = [];
   pushLimit(errors, dataRows.length > MAX_RECORDS, `紀錄超過 ${MAX_RECORDS} 筆`);
 
   const categories = DEFAULT_CATEGORIES.map((category) => ({ ...category }));
@@ -342,11 +381,11 @@ export function validateCSV(text) {
   dataRows.forEach((row, index) => {
     const line = index + 2;
     const cell = (field) => (header[field] == null ? '' : row[header[field]] ?? '');
-    const type = parseType(String(cell('type')).trim());
-    const amount = parseAmountValue(String(cell('amount')).trim());
-    const name = parseCategoryName(String(cell('category')));
-    const date = parseDate(String(cell('date')).trim());
-    const note = parseNote(header.note == null ? '' : String(cell('note')));
+    const type = parseType(restoreFormula(String(cell('type'))).trim());
+    const amount = parseAmountValue(restoreFormula(String(cell('amount'))).trim());
+    const name = parseCategoryName(restoreFormula(String(cell('category'))));
+    const date = parseDate(restoreFormula(String(cell('date'))).trim());
+    const note = parseImportedNote(header.note == null ? '' : restoreFormula(String(cell('note'))));
     const problems = [type, amount, name, date, note].filter((item) => !item.ok);
     if (problems.length) {
       problems.forEach((item) => errors.push(`第 ${line} 列：${item.error}`));
@@ -385,4 +424,39 @@ export function validateCSV(text) {
 
   if (errors.length) return { ok: false, errors };
   return { ok: true, data: { categories, records, budgets: {} } };
+}
+
+export function decodeBackupBytes(bytes, filename = '') {
+  const buffer = bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : bytes;
+  let utf8Ok = true;
+  try {
+    new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+  } catch {
+    utf8Ok = false;
+  }
+  const asUtf8 = new TextDecoder('utf-8', { fatal: false }).decode(buffer);
+  if (utf8Ok && !asUtf8.includes('\uFFFD')) {
+    return { ok: true, text: asUtf8, encoding: 'utf-8', notice: '' };
+  }
+  let big5 = '';
+  try {
+    big5 = new TextDecoder('big5').decode(buffer);
+  } catch {
+    big5 = '';
+  }
+  if (big5 && detectFormat(big5, filename) === 'csv') {
+    return {
+      ok: true,
+      text: big5,
+      encoding: 'big5',
+      notice: '這份 CSV 是 Big5 編碼，已轉成 UTF-8。',
+    };
+  }
+  return {
+    ok: false,
+    text: '',
+    encoding: '',
+    notice: '',
+    error: '無法用 UTF-8 或 Big5 讀取這個檔案。請另存為 UTF-8 的 CSV 或 JSON。',
+  };
 }

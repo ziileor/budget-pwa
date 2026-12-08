@@ -1,4 +1,4 @@
-import { backupToCSV, backupToJSON, detectFormat, formatErrors, validateCSV, validateJSON } from './backup.js';
+import { backupToCSV, backupToJSON, decodeBackupBytes, detectFormat, formatErrors, validateCSV, validateJSON } from './backup.js';
 import { renderDaily, renderDonut } from './charts.js';
 import { addCategory, clearAndSeed, deleteCategory, deleteRecord, openDB, replaceAll, saveRecord, setBudget, snapshot } from './db.js';
 import {
@@ -224,35 +224,67 @@ function renderHome() {
   $('home-list').hidden = recent.length === 0;
 }
 
-function renderChips(type, selectedId) {
+function renderChips(selectedId) {
   const wrap = $('category-chips');
   wrap.replaceChildren();
-  const list = categoriesOf(type);
-  if (!list.length) {
-    const empty = document.createElement('p');
-    empty.className = 'muted';
-    empty.textContent = '還沒有這個類型的分類';
-    wrap.append(empty);
-    return;
+  const all = state.categories;
+  const picked = all.some((category) => category.id === selectedId)
+    ? selectedId
+    : (categoriesOf('expense')[0] && categoriesOf('expense')[0].id);
+  for (const type of ['expense', 'income']) {
+    const heading = document.createElement('p');
+    heading.className = 'chip-heading';
+    heading.textContent = type === 'expense' ? '支出' : '收入';
+    wrap.append(heading);
+    const row = document.createElement('div');
+    row.className = 'chips';
+    const list = categoriesOf(type);
+    if (!list.length) {
+      const empty = document.createElement('p');
+      empty.className = 'muted';
+      empty.textContent = '還沒有這個類型的分類';
+      row.append(empty);
+    }
+    for (const category of list) {
+      const label = document.createElement('label');
+      label.className = 'chip';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'category';
+      input.value = category.id;
+      input.checked = category.id === picked;
+      input.addEventListener('change', () => {
+        if (!input.checked) return;
+        const typeInput = document.querySelector(`input[name="type"][value="${category.type}"]`);
+        if (typeInput && !typeInput.checked) typeInput.checked = true;
+      });
+      const dot = document.createElement('i');
+      dot.className = 'dot';
+      const color = safeColor(category.color, '');
+      if (color) dot.style.background = color;
+      const name = document.createElement('span');
+      name.textContent = category.name;
+      label.append(input, dot, name);
+      row.append(label);
+    }
+    wrap.append(row);
   }
-  const picked = list.some((category) => category.id === selectedId) ? selectedId : list[0].id;
-  for (const category of list) {
-    const label = document.createElement('label');
-    label.className = 'chip';
-    const input = document.createElement('input');
-    input.type = 'radio';
-    input.name = 'category';
-    input.value = category.id;
-    input.checked = category.id === picked;
-    const dot = document.createElement('i');
-    dot.className = 'dot';
-    const color = safeColor(category.color, '');
-    if (color) dot.style.background = color;
-    const name = document.createElement('span');
-    name.textContent = category.name;
-    label.append(input, dot, name);
-    wrap.append(label);
+}
+
+function focusNewAmount() {
+  state.editing = null;
+  for (const name of ['home', 'form', 'report', 'budget', 'settings']) {
+    $(`view-${name}`).hidden = name !== 'form';
   }
+  document.body.classList.remove('is-home', 'is-form', 'is-report', 'is-budget', 'is-settings');
+  document.body.classList.add('is-form');
+  document.body.dataset.view = 'form';
+  $('save-btn').disabled = false;
+  $('back-btn').disabled = false;
+  $('title').textContent = '新增紀錄';
+  const amount = $('amount');
+  if (!amount.value) amount.value = '';
+  amount.focus();
 }
 
 function updateAmountPreview() {
@@ -290,7 +322,7 @@ function renderForm(id) {
   updateAmountPreview();
   updateNoteCount();
   const selected = record ? record.categoryId : (categoriesOf(type)[0] && categoriesOf(type)[0].id);
-  renderChips(type, selected);
+  renderChips(selected);
   return true;
 }
 
@@ -386,6 +418,7 @@ function renderSettings() {
   renderCategoryGroup('expense');
   renderCategoryGroup('income');
   showAlert('settings-error', '');
+  showAlert('settings-notice', '');
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const tip = $('standalone-tip');
   const apple = /iPhone|iPad/.test(navigator.userAgent);
@@ -642,14 +675,22 @@ async function onImportFile(event) {
   const input = event.target;
   const file = input.files && input.files[0];
   input.value = '';
+  showAlert('settings-error', '');
+  showAlert('settings-notice', '');
   if (!file) return;
-  let text = '';
+  let decoded;
   try {
-    text = await file.text();
+    decoded = decodeBackupBytes(await file.arrayBuffer(), file.name);
   } catch {
     showAlert('settings-error', '無法讀取檔案');
     return;
   }
+  if (!decoded.ok) {
+    showAlert('settings-error', decoded.error || '無法讀取檔案');
+    return;
+  }
+  if (decoded.notice) showAlert('settings-notice', decoded.notice);
+  const text = decoded.text;
   const format = detectFormat(text, file.name);
   if (!format) {
     showAlert('settings-error', '無法辨識備份格式，請選擇 JSON 或 CSV。');
@@ -661,9 +702,10 @@ async function onImportFile(event) {
     return;
   }
   const count = result.data.records.length;
+  const notice = decoded.notice ? `${decoded.notice} ` : '';
   const body = format === 'json'
     ? `將以備份裡的 ${count} 筆紀錄取代這支手機上的紀錄、分類與預算。此動作無法還原。`
-    : `將以這份 CSV 的 ${count} 筆紀錄取代現有紀錄。預算會被清除，分類會依名稱重新對應。此動作無法還原。`;
+    : `${notice}將以這份 CSV 的 ${count} 筆紀錄取代現有紀錄。預算會被清除，分類會依名稱重新對應。此動作無法還原。`;
   const ok = await confirmModal({
     title: '要以備份取代現有資料嗎？',
     body,
@@ -672,7 +714,7 @@ async function onImportFile(event) {
   if (!ok) return;
   try {
     await replaceAll(result.data);
-    toast(`已匯入 ${count} 筆紀錄`);
+    toast(decoded.encoding === 'big5' ? `已匯入 ${count} 筆紀錄（Big5 已轉成 UTF-8）` : `已匯入 ${count} 筆紀錄`);
     await reload();
     renderSettings();
   } catch {
@@ -736,7 +778,10 @@ function bind() {
   for (const button of document.querySelectorAll('[data-nav]')) {
     button.addEventListener('click', () => go(`#/${button.dataset.nav}`));
   }
-  $('fab').addEventListener('click', () => go('#/new'));
+  $('fab').addEventListener('click', () => {
+    focusNewAmount();
+    go('#/new');
+  });
   $('back-btn').addEventListener('click', () => go('#/home'));
   $('backup-hint').addEventListener('click', () => go('#/settings'));
   $('record-form').addEventListener('submit', onSave);
@@ -746,8 +791,11 @@ function bind() {
   for (const input of document.querySelectorAll('input[name="type"]')) {
     input.addEventListener('change', () => {
       if (!input.checked) return;
+      const selected = document.querySelector('input[name="category"]:checked');
+      const selectedCategory = selected && state.categories.find((category) => category.id === selected.value);
+      if (selectedCategory && selectedCategory.type === input.value) return;
       const first = categoriesOf(input.value)[0];
-      renderChips(input.value, first && first.id);
+      renderChips(first && first.id);
     });
   }
   $('report-prev').addEventListener('click', () => {

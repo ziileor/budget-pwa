@@ -1,0 +1,100 @@
+{
+  "app": "lingyong-ji",
+  "version": 1,
+  "exportedAt": "2026-12-08T08:24:33.197Z",
+  "categories": [
+    {
+      "id": "exp-food",
+      "type": "expense",
+      "name": "餐飲",
+      "builtIn": true,
+      "sort": 1,
+      "color": "#C4553A"
+    },
+    {
+      "id": "exp-transit",
+      "type": "expense",
+      "name": "交通",
+      "builtIn": true,
+      "sort": 2,
+      "color": "#2F6F62"
+    },
+    {
+      "id": "exp-school",
+      "type": "expense",
+      "name": "學用品",
+      "builtIn": true,
+      "sort": 3,
+      "color": "#3D5A80"
+    },
+    {
+      "id": "exp-project",
+      "type": "expense",
+      "name": "專題／競賽",
+      "builtIn": true,
+      "sort": 4,
+      "color": "#A33B5A"
+    },
+    {
+      "id": "exp-fun",
+      "type": "expense",
+      "name": "娛樂",
+      "builtIn": true,
+      "sort": 5,
+      "color": "#8A6508"
+    },
+    {
+      "id": "exp-other",
+      "type": "expense",
+      "name": "其他",
+      "builtIn": true,
+      "sort": 6,
+      "color": "#6B645C"
+    },
+    {
+      "id": "inc-allowance",
+      "type": "income",
+      "name": "零用錢",
+      "builtIn": true,
+      "sort": 1,
+      "color": "#0F6E56"
+    },
+    {
+      "id": "inc-scholarship",
+      "type": "income",
+      "name": "獎學金",
+      "builtIn": true,
+      "sort": 2,
+      "color": "#1D4E89"
+    },
+    {
+      "id": "inc-work",
+      "type": "income",
+      "name": "打工",
+      "builtIn": true,
+      "sort": 3,
+      "color": "#B45309"
+    },
+    {
+      "id": "inc-other",
+      "type": "income",
+      "name": "其他",
+      "builtIn": true,
+      "sort": 4,
+      "color": "#57534E"
+    }
+  ],
+  "records": [
+    {
+      "id": "de181a26-e9ff-486a-a4e1-1b9317d4cb0b",
+      "type": "expense",
+      "amount": 60,
+      "categoryId": "exp-transit",
+      "date": "2026-12-08",
+      "note": "要留下來",
+      "createdAt": 1796718273058,
+      "updatedAt": 1796718273058
+    }
+  ],
+  "budgets": {}
+}

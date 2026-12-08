@@ -53,12 +53,14 @@ async function setDate(page, iso) {
 }
 
 async function addRecord(page, { type = 'expense', amount, category, date, note }) {
+  if (await page.evaluate(() => document.body.dataset.view !== 'home')) await gotoTab(page, '首頁');
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.getByRole('button', { name: '新增紀錄', exact: true }).click();
   await page.waitForFunction(() => document.body.dataset.view === 'form');
   await page.getByRole('radio', { name: type === 'income' ? '收入' : '支出', exact: true }).check();
   await page.locator('#amount').fill(String(amount));
-  await page.getByRole('radio', { name: category, exact: true }).check();
+  const group = page.locator('#category-chips > .chips').nth(type === 'income' ? 1 : 0);
+  await group.getByRole('radio', { name: category, exact: true }).check();
   if (date) await setDate(page, date);
   if (note != null) await page.locator('#note').fill(note);
   await page.getByRole('button', { name: '儲存', exact: true }).click();
@@ -164,7 +166,8 @@ test('安裝資訊、圖示尺寸與安全區域', async ({ page }) => {
   expect(await page.locator('link[rel="apple-touch-icon"]').getAttribute('href')).toContain('icon-180.png');
   expect(await page.locator('link[rel="manifest"]').getAttribute('href')).toContain('manifest.json');
   await expect(page.locator('#amount')).toHaveCount(1);
-  expect(await page.locator('#amount').getAttribute('inputmode')).toBe('numeric');
+  expect(await page.locator('#amount').getAttribute('inputmode')).toBe('decimal');
+  expect(await page.locator('#amount').getAttribute('pattern')).toBe('[0-9]*');
   expect(await page.locator('#budget-input').getAttribute('inputmode')).toBe('numeric');
 
   const manifestResponse = await page.request.get('/manifest.json');
@@ -200,7 +203,7 @@ test('安裝資訊、圖示尺寸與安全區域', async ({ page }) => {
     expect(css, token).toContain(token);
   }
   const worker = await (await page.request.get('/sw.js')).text();
-  expect(worker).toContain("const CACHE = 'lingyong-ji-v1'");
+  expect(worker).toContain("const CACHE = 'lingyong-ji-v2'");
   expect(worker).toContain('caches.delete');
   expect(await page.evaluate(() => window.devicePixelRatio)).toBe(3);
 
@@ -514,8 +517,9 @@ test('離線仍可開啟、新增，而且舊快取會被清掉', async ({ page 
   });
   evidence.afterPurge = await cacheReport(page);
   expect(Object.keys(evidence.afterPurge.caches)).not.toContain('lingyong-ji-v0');
-  expect(Object.keys(evidence.afterPurge.caches)).toContain('lingyong-ji-v1');
-  const urls = evidence.afterPurge.caches['lingyong-ji-v1'];
+  expect(Object.keys(evidence.afterPurge.caches)).toContain('lingyong-ji-v2');
+  expect(Object.keys(evidence.afterPurge.caches)).not.toContain('lingyong-ji-v1');
+  const urls = evidence.afterPurge.caches['lingyong-ji-v2'];
   for (const asset of ['index.html', 'css/app.css', 'js/app.js', 'js/db.js', 'js/backup.js', 'js/charts.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png']) {
     expect(urls.some((url) => url.includes(asset)), asset).toBe(true);
   }
@@ -546,4 +550,242 @@ test('離線仍可開啟、新增，而且舊快取會被清掉', async ({ page 
   evidence.offlineAddPersisted = true;
   save();
   expect(evidence.offlineScreenshot).toEqual({ width: 1170, height: 2532 });
+});
+
+test('CSV 公式注入匯出有前綴，匯入後與原本相同', async ({ page }) => {
+  await openApp(page);
+  await gotoTab(page, '更多');
+  await page.locator('#new-expense-cat').fill('=Cat');
+  await page.getByRole('button', { name: '新增支出分類', exact: true }).click();
+  await expect(page.locator('#toast')).toHaveText('已新增分類');
+  await addRecord(page, { amount: '30', category: '餐飲', note: '=1+1' });
+  await addRecord(page, { amount: '10', category: '餐飲', note: '+cmd|calc' });
+  await addRecord(page, { amount: '40', category: '=Cat', note: '-50元' });
+  await addRecord(page, { type: 'income', amount: '5000', category: '零用錢', note: '@SUM(A1)' });
+  await addRecord(page, { amount: '15', category: '餐飲', note: '\t=cmd' });
+
+  await gotoTab(page, '更多');
+  const csvPath = path.join(results, 'formula.csv');
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: '匯出 CSV', exact: true }).click(),
+  ]);
+  await download.saveAs(csvPath);
+  const csv = readFileSync(csvPath, 'utf8');
+  for (const dangerous of ["'=1+1", "'+cmd|calc", "'-50元", "'@SUM(A1)", "'=Cat"]) {
+    expect(csv, dangerous).toContain(dangerous);
+  }
+  expect(csv).not.toMatch(/(^|,)(=1\+1|\+cmd\|calc|@SUM\(A1\)|-50元)(,|\r|\n)/);
+  expect(csv).toMatch(/,15,|,30,|,40,|,5000,/);
+
+  const before = canonSemantic(await dumpLedger(page));
+  await page.getByRole('button', { name: '清除所有資料', exact: true }).click();
+  await page.getByRole('button', { name: '確定清除', exact: true }).click();
+  await expect(page.locator('#toast')).toHaveText('已清除');
+  await page.locator('#import-file').setInputFiles(csvPath);
+  await page.getByRole('button', { name: '取代現有資料', exact: true }).click();
+  await expect(page.locator('#toast')).toContainText('已匯入 5 筆紀錄');
+  expect(canonSemantic(await dumpLedger(page))).toEqual(before);
+});
+
+test('Big5 CSV 會轉成 UTF-8 並提示', async ({ page }) => {
+  await openApp(page);
+  await addRecord(page, { amount: '20', category: '餐飲', note: '原本的便當' });
+  await gotoTab(page, '更多');
+  await page.locator('#import-file').setInputFiles(path.resolve('tests/fixtures/big5-sample.csv'));
+  await expect(page.locator('#settings-notice')).toContainText('Big5');
+  await expect(page.locator('#modal-body')).toContainText('Big5');
+  await expect(page.locator('#modal-body')).toContainText('UTF-8');
+  await page.getByRole('button', { name: '取代現有資料', exact: true }).click();
+  await expect(page.locator('#toast')).toContainText('Big5 已轉成 UTF-8');
+  const dump = await dumpLedger(page);
+  expect(dump.records).toHaveLength(1);
+  expect(dump.records[0].note).toBe('早餐');
+  expect(dump.records[0].amount).toBe(80);
+  expect(dump.categories.find((category) => category.id === dump.records[0].categoryId).name).toBe('餐飲');
+});
+
+test('收入選非預設分類最多三下，金額欄會要求數字鍵盤', async ({ page }) => {
+  await openApp(page);
+  await page.getByRole('button', { name: '新增紀錄', exact: true }).click();
+  await expect(page.locator('#amount')).toBeFocused();
+  await expect(page.locator('#amount')).toHaveAttribute('inputmode', 'decimal');
+  await expect(page.locator('#amount')).toHaveAttribute('pattern', '[0-9]*');
+  await expect(page.getByRole('radio', { name: '獎學金', exact: true })).toBeVisible();
+  await page.locator('#amount').fill('800');
+  await page.getByRole('radio', { name: '獎學金', exact: true }).click();
+  await expect(page.locator('input[name="type"][value="income"]')).toBeChecked();
+  await page.getByRole('button', { name: '儲存', exact: true }).click();
+  await page.waitForFunction(() => document.body.dataset.view === 'home');
+  await expect(page.locator('#home-income')).toHaveText('NT$800');
+  await expect(page.locator('#home-list')).toContainText('獎學金');
+
+  await gotoTab(page, '更多');
+  await page.locator('#new-income-cat').fill('家教');
+  await page.getByRole('button', { name: '新增收入分類', exact: true }).click();
+  await expect(page.locator('#toast')).toHaveText('已新增分類');
+  await gotoTab(page, '首頁');
+  await page.getByRole('button', { name: '新增紀錄', exact: true }).click();
+  await page.locator('#amount').fill('2400');
+  await page.getByRole('radio', { name: '家教', exact: true }).click();
+  await page.getByRole('button', { name: '儲存', exact: true }).click();
+  await page.waitForFunction(() => document.body.dataset.view === 'home');
+  const income = await dumpLedger(page);
+  const custom = income.records.find((record) => record.amount === 2400);
+  expect(custom.type).toBe('income');
+  expect(income.categories.find((category) => category.id === custom.categoryId).name).toBe('家教');
+});
+
+test('只有標題的 CSV 和空 JSON 不會清資料，舊錯誤會先清掉', async ({ page }) => {
+  await openApp(page);
+  await addRecord(page, { amount: '60', category: '交通', note: '要留下來' });
+  const before = canonFull(await dumpLedger(page));
+  await gotoTab(page, '更多');
+
+  await page.locator('#import-file').setInputFiles({
+    name: 'blank.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('   \r\n'),
+  });
+  await expect(page.locator('#settings-error')).toContainText('CSV 是空的');
+  await expect(page.locator('#modal')).toBeHidden();
+
+  await page.locator('#import-file').setInputFiles({
+    name: 'header.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('類型,金額,分類,日期,備註\r\n'),
+  });
+  await expect(page.locator('#settings-error')).toContainText('只有標題');
+  await expect(page.locator('#settings-error')).not.toContainText('CSV 是空的');
+  await expect(page.locator('#modal')).toBeHidden();
+  expect(canonFull(await dumpLedger(page))).toEqual(before);
+
+  const ownJson = path.join(results, 'empty-source.json');
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: '匯出 JSON', exact: true }).click(),
+  ]);
+  await jsonDownload.saveAs(ownJson);
+  const emptyBackup = JSON.parse(readFileSync(ownJson, 'utf8'));
+  emptyBackup.records = [];
+  await page.locator('#import-file').setInputFiles({
+    name: 'empty.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(emptyBackup)),
+  });
+  await expect(page.locator('#settings-error')).toContainText('沒有任何紀錄');
+  await expect(page.locator('#settings-error')).not.toContainText('只有標題');
+  await expect(page.locator('#modal')).toBeHidden();
+  expect(canonFull(await dumpLedger(page))).toEqual(before);
+
+  await page.locator('#import-file').setInputFiles({
+    name: 'one.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('類型,金額,分類,日期,備註\r\n支出,60,交通,2026-12-08,要留下來\r\n'),
+  });
+  await expect(page.locator('#settings-error')).toBeHidden();
+  await expect(page.locator('#modal')).toBeVisible();
+  await page.getByRole('button', { name: '取消', exact: true }).click();
+  await expect(page.locator('#modal')).toBeHidden();
+  expect(canonFull(await dumpLedger(page))).toEqual(before);
+});
+
+test('有 CSP，操作時主控台沒有違規', async ({ page }) => {
+  const violations = [];
+  page.on('console', (message) => {
+    const text = message.text();
+    if (/content security policy|refused to/i.test(text)) violations.push(text);
+  });
+  await page.addInitScript(() => {
+    window.__csp = [];
+    document.addEventListener('securitypolicyviolation', (event) => {
+      window.__csp.push(`${event.violatedDirective} ${event.blockedURI}`);
+    });
+  });
+  await openApp(page);
+  const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+  expect(policy).toContain("default-src 'none'");
+  expect(policy).toContain("script-src 'self'");
+  expect(policy).toContain("style-src 'self'");
+  expect(policy).toContain("worker-src 'self'");
+  expect(policy).not.toContain('unsafe-inline');
+  await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 15000 });
+  await addRecord(page, { amount: '45', category: '餐飲', note: 'CSP 便當' });
+  await gotoTab(page, '報表');
+  await expect(page.locator('#report-donut svg, #report-bars svg').first()).toBeVisible();
+  await gotoTab(page, '更多');
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: '匯出 CSV', exact: true }).click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(/\.csv$/);
+  const found = await page.evaluate(() => window.__csp);
+  expect(found).toEqual([]);
+  expect(violations).toEqual([]);
+});
+
+test('浮動按鈕不遮住最後一列，更多頁有加入主畫面步驟', async ({ page }) => {
+  mkdirSync(shots, { recursive: true });
+  await openApp(page);
+  await page.evaluate(async () => {
+    const db = await new Promise((resolve, reject) => {
+      const request = indexedDB.open('lingyong-ji');
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const tx = db.transaction('records', 'readwrite');
+    const store = tx.objectStore('records');
+    const now = Date.now();
+    for (let index = 0; index < 12; index += 1) {
+      const day = String(index + 1).padStart(2, '0');
+      store.put({
+        id: `pad-${index}`,
+        type: 'expense',
+        amount: 20 + index,
+        categoryId: 'exp-transit',
+        date: `2026-12-${day}`,
+        note: `底部紀錄${index + 1}`,
+        month: '2026-12',
+        createdAt: now + index,
+        updatedAt: now + index,
+      });
+    }
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.documentElement.dataset.appReady === 'true');
+  await page.locator('#toast').waitFor({ state: 'hidden' }).catch(() => {});
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const boxes = await page.evaluate(() => {
+    const overlap = (a, b) => a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
+    const fab = document.querySelector('#fab').getBoundingClientRect();
+    const last = document.querySelector('#home-list .record:last-child');
+    const amount = last.querySelector('.record-amt').getBoundingClientRect();
+    const row = last.getBoundingClientRect();
+    return {
+      overlapAmount: overlap(fab, amount),
+      overlapRow: overlap(fab, row),
+      amountBottom: amount.bottom,
+      fabTop: fab.top,
+    };
+  });
+  expect(boxes.overlapAmount).toBe(false);
+  expect(boxes.overlapRow).toBe(false);
+  expect(boxes.amountBottom).toBeLessThanOrEqual(boxes.fabTop);
+  await page.screenshot({ path: path.join(shots, 'home-list-end.png') });
+
+  await gotoTab(page, '更多');
+  await expect(page.locator('#install-steps li')).toHaveCount(5);
+  await expect(page.locator('#install-steps')).toContainText('加入主畫面');
+  await expect(page.locator('#install-steps')).toContainText('分享');
+  await expect(page.locator('#install-steps')).toContainText('零用記');
+  await page.locator('#install-card').evaluate((element) => {
+    const top = element.getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo(0, Math.max(0, top));
+  });
+  await page.screenshot({ path: path.join(shots, 'settings-install.png') });
 });
